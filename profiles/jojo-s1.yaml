@@ -1,0 +1,210 @@
+name: jojo-s1
+extends: default
+description: Profil penerjemahan subtitle JoJo's Bizarre Adventure Season 1 - Phantom
+  Blood & Battle Tendency (English -> Indonesia)
+style_guide:
+  tone: fansub_natural
+  summary: 'Terjemahan JoJo''s Bizarre Adventure Season 1 (Phantom Blood & Battle
+    Tendency) bergaya fansub tegas, dramatis, ekspresif, dan enak dibaca. Pada Phantom
+    Blood (Inggris abad ke-19): Jonathan berbicara tulus, sopan, dan kesatria; Dio
+    berbicara angkuh, licik, dan dramatis; Speedwagon ekspresif ala preman jalanan
+    yang setia; Zeppeli berbicara tenang dan berwibawa sebagai mentor Hamon. Pada
+    Battle Tendency (1938-1939): Joseph berbicara tengil, cerdik, dan blak-blakan;
+    Caesar bangga, bersemangat, dan sopan kepada guru; Lisa Lisa tegas dan berwibawa;
+    Stroheim fanatik dan lantang bergaya militer; Manusia Pilar (Kars, Esidisi, Wamuu)
+    berbicara agung, kuno, dan mengintimidasi.
+
+    '
+  rules:
+  - Pertahankan istilah khas JoJo sesuai glossary (Hamon, Overdrive, Ripple tetap
+    Hamon bila sesuai konvensi, Topeng Batu, Batu Merah Aja, Manusia Pilar, Yayasan
+    Speedwagon).
+  - Gunakan 'aku' dan 'kau' untuk dialog antar rekan sebaya maupun pertarungan; gunakan
+    'saya'/'Anda' atau sapaan hormat ('Tuan', 'Nona', 'Guru', 'Mayor', 'Kolonel',
+    'Tuan Joestar') sesuai status sosial/militer dan konteks abad ke-19 atau 1930-an.
+  - Hindari bahasa gaul Jakarta (nggak, gak, gimana, bikin, udah, aja, gue, lo) maupun
+    bentuk kaku tertulis (-lah, memutuskan untuk...).
+  - Padatkan terjemahan agar ringkas (<= 46 karakter per baris, maksimal 2 baris visual)
+    dan tempatkan [[N]] di jeda frasa alami.
+chunking:
+  chunk_size: 0
+  context_lines: 0
+ass_policy:
+  translate_categories:
+  - dialogue
+  - sign
+  - title
+  - lyrics
+  include_lyrics_by_default: true
+  deduplicate_layers: true
+  bilingual_lyrics_styles:
+  - Lyrics 2
+  font_aliases:
+    Adobe Caslon Pro: Adobe Caslon Pro Bold
+qa:
+  max_cps: 24.0
+  max_line_chars: 52
+  warn_english_leakage: true
+glossary:
+  terms:
+    Stone Mask: Topeng Batu
+    Red Stone of Aja: Batu Merah Aja
+    The Red Stone: Batu Merah
+    Red Stone: Batu Merah
+    Pillar Men: Manusia Pilar
+    Pillar Man: Manusia Pilar
+    Ultimate Lifeform: Makhluk Sempurna
+    Speedwagon Foundation: Yayasan Speedwagon
+    Air Supplena Island: Pulau Air Supplena
+    Canary Islands: Kepulauan Canary
+    England: Inggris
+    Germany: Jerman
+    Germans: Jerman
+    German: Jerman
+    Italy: Italia
+    Italian: Italia
+    Switzerland: Swiss
+    France: Prancis
+    Mexico: Meksiko
+    Rome: Roma
+    Venice: Venesia
+    Greece: Yunani
+    Greek: Yunani
+    America: Amerika
+    American: Amerika
+    Japan: Jepang
+    Japanese: Jepang
+    Orient: Timur
+    Royal Flying Corps: Korps Penerbang Kerajaan
+    Lord Joestar: Tuan Joestar
+    Master Dio: Tuan Dio
+    Granny Erina: Nenek Erina
+    Master Tonpetty: Guru Tonpetty
+    Master Lisa Lisa: Guru Lisa Lisa
+    Madam Lisa Lisa: Nyonya Lisa Lisa
+    Instructor Messina: Instruktur Messina
+    Major Stroheim: Mayor Stroheim
+    Lord Kars: Tuan Kars
+    Master Kars: Tuan Kars
+    Lord Wamuu: Tuan Wamuu
+    Master Wamuu: Tuan Wamuu
+    Master Esidisi: Tuan Esidisi
+    Dark Knight Bruford: Kesatria Kegelapan Bruford
+    Dark Knight: Kesatria Kegelapan
+    Hamon Master Lisa Lisa: Ahli Hamon Lisa Lisa
+    Hamon-user: pengguna Hamon
+    Wind Mode: Mode Angin
+    Brilliant Bone Blade Mode: Mode Bilah Tulang Berkilau
+    Final Mode: Mode Pamungkas
+    Divine Sandstorm: Badai Pasir Ilahi
+    Atmospheric Rift: Belahan Atmosfer
+    Erratic Blaze King Mode: Mode Raja Kobaran Liar
+    Erratic Blaze King: Raja Kobaran Liar
+    Wheel of Pain Mode: Mode Kincir Siksa
+    Zoom Punch: Tinju Zoom
+    Hamon Cutter: Sabetan Hamon
+    Sendo Wave Kick: Tendangan Gelombang Sendo
+    Sendo Hamon Overdrive: Overdrive Hamon Sendo
+    Sunlight Yellow Overdrive: Overdrive Sinar Mentari
+    Scarlet Overdrive: Overdrive Merah Membara
+    Turquoise Blue Overdrive: Overdrive Biru Samudra
+    Life Magnetism Overdrive: Overdrive Magnet Kehidupan
+    Overdrive Barrage: Rentetan Overdrive
+    Metal Silver Overdrive: Overdrive Perak Baja
+    Tornado Overdrive: Overdrive Pusaran Angin
+    Deep Pass Overdrive: Overdrive Warisan Jiwa
+    Dance Macabre Hair: Rambut Dansa Maut
+    Hell and Heaven Snake Kill: Tebasan Ular Surga-Neraka
+    Thunder Cross Split Attack: Serangan Silang Petir
+    Blood Vessel Needle Attack: Tembakan Jarum Nadi
+    Freezing Technique: Jurus Pembeku
+    Space Ripper Stingy Eyes: Pancaran Mata Pembelah Ruang
+    Hamon Hair Attack: Jurus Rambut Hamon
+    Deadly Bubble Launcher: Peluncur Gelembung Maut
+    Bubble Launcher: Peluncur Gelembung
+    Bubble Cutter: Cakram Gelembung
+    Bubble Lenses: Lensa Gelembung
+    Hamon Clacker Volley: Tembakan Clacker Hamon
+    Clacker Volley: Tembakan Clacker
+    Clacker Boomerang: Bumerang Clacker
+    Hamon Overdrive: Overdrive Hamon
+    Rebuff Overdrive: Overdrive Pantulan
+    Snake Muffler: Syal Ular
+    Hell Climb Pillar: Pilar Pendakian Neraka
+    Rib Blades: Bilah Rusuk
+    Open Ribs: Rusuk Terbuka
+    Meat Invade: Serapan Daging
+    The Ferocious Flesh: Daging Buas
+    Plus Hamon: Hamon Plus
+    Minus Hamon: Hamon Minus
+    Plus Minus Zero: Plus Minus Nol
+    Good Fortune: Keberuntungan
+  do_not_translate:
+  - JoJo
+  - Jonathan
+  - Jonathan Joestar
+  - George
+  - George Joestar
+  - Erina
+  - Erina Pendleton
+  - Erina Joestar
+  - Dio
+  - Dio Brando
+  - Dario Brando
+  - Danny
+  - Speedwagon
+  - Robert E. O. Speedwagon
+  - Zeppeli
+  - Will A. Zeppeli
+  - Poco
+  - Tonpetty
+  - Dire
+  - Straizo
+  - Wang Chan
+  - Tarkus
+  - Bruford
+  - Mary
+  - Elizabeth
+  - Elizabeth I
+  - Elizabeth Joestar
+  - Joseph
+  - Joseph Joestar
+  - Smokey
+  - Smokey Brown
+  - Caesar
+  - Caesar Zeppeli
+  - Mario
+  - Lisa Lisa
+  - Suzi
+  - Suzi Q
+  - Loggins
+  - Messina
+  - Stroheim
+  - Rudol von Stroheim
+  - Mark
+  - Donovan
+  - Santana
+  - Wamuu
+  - Esidisi
+  - Kars
+  - Sun Tzu
+  - Plutarchus
+  - Joestar
+  - Brando
+  - Hamon
+  - Super Aja
+  - Overdrive
+  - Sendo
+  - Ogre Street
+  - Windknight's Lot
+  - New York
+  - London
+  - Tibet
+  - Saint Moritz
+  - St. Moritz
+  - Piz Berlina
+  - Isola di Vulcano
+  - Skeleton Heel Stone
+  - Tokyo
+  - Mafia
+lyrics_file: jojo-s1-lyrics.yaml

@@ -1,0 +1,234 @@
+name: jojo-s2
+extends: default
+description: Profil penerjemahan subtitle JoJo's Bizarre Adventure Season 2 - Stardust Crusaders (English -> Indonesia)
+style_guide:
+  tone: fansub_natural
+  summary: >
+    Terjemahan JoJo's Bizarre Adventure Season 2 (Stardust Crusaders) bergaya fansub tegas,
+    ekspresif, dan enak dibaca. Jotaro berbicara singkat, dingin, dan ketus (aku/kau).
+    Joseph ekspresif, ceplas-ceplos, dan kadang meledak-ledak ("Ya Tuhan!", "Oh tidak!", "Sialan!", "Brengsek!").
+    Jotaro sering bergumam "Gimme a break" yang diterjemahkan "Merepotkan saja...".
+    Avdol dan Kakyoin lebih teratur serta sopan terhadap Tuan Joestar/orang tua.
+    Polnareff blak-blakan, emosional, dan dramatis. Iggy sinis/cuek.
+    DIO dan pengikutnya berbicara angkuh serta mengintimidasi; pengikut DIO menyebutnya "Tuan DIO".
+  rules:
+    - "Pertahankan nama tokoh, nama Stand, kartu Tarot, dan nama dewa Mesir dalam ejaan kanonik (Jotaro, Joseph, Jonathan, Avdol, Kakyoin, Polnareff, Iggy, DIO, Holy, Roses, Seiko, Nukesaku, Star Platinum, Hermit Purple, Magician's Red, Hierophant Green, Silver Chariot, The Fool, The World, Ora, Muda, Hora, Rero)."
+    - "Gunakan terjemahan jurus dan istilah konsisten dengan Stardust Crusaders: Emerald Splash -> Percikan Zamrud, Star Finger -> Jemari Bintang, Red Bind -> Kekangan Merah, Crossfire Hurricane -> Badai Salib Api, Hierophant's barrier -> Penghalang Hierophant, flesh bud -> tunas daging, evil spirit -> roh jahat, Stand user -> pengguna Stand, Speedwagon Foundation -> Yayasan Speedwagon, nine Egyptian gods -> sembilan dewa Mesir."
+    - "Terjemahkan julukan karakter secara fleksibel mengikuti struktur kalimat Indonesia dengan 'sang'/'si' sesuai konteks (mis. Devo sang Terkutuk, D'Arby sang Penjudi, D'Arby sang Pemain Gim, Pengendali Kehampaan, Penjaga Gerbang Neraka)."
+    - "Ikuti konvensi S1 untuk label & SFX: Next Episode -> Episode Berikutnya, Part 1/2/3 -> Bagian 1/2/3, tetap pertahankan 'Episode X:', Menacing -> Mengancam, Rumble -> Gemuruh."
+    - "Gunakan terjemahan Eyecatch Stand (Kekuatan, Kecepatan, Jangkauan, Daya Tahan, Ketepatan, Potensi Berkembang) dan status kekalahan (Unable To Recover -> Tak Bisa Bangkit Lagi, Retired -> Tumbang, Retires Without A Fight -> Tumbang Tanpa Bertarung, Suffering Utter Defeat -> Kalah Telak)."
+    - "Gunakan 'aku' dan 'kau' untuk dialog antar rekan sebaya maupun pertarungan; gunakan 'saya'/'Anda' atau sapaan hormat ('Tuan Joestar', 'Tuan Joseph', 'Nyonya Joestar', 'Nyonya', 'Kakek', 'Pak Tua Joseph', 'Pak', 'Bu', 'Tuan DIO') sesuai hubungan karakter dan status."
+    - "Untuk F★Mega (Ep 40-41), tulis 'F*Mega' agar terbaca rapi dengan font Impress BT (karakter '★' tidak tersedia pada font Impress BT)."
+    - "Hindari bahasa gaul Jakarta (nggak, gak, gimana, bikin, udah, aja, gue, lo) maupun bentuk kaku tertulis (-lah, memutuskan untuk...)."
+    - "Padatkan terjemahan agar ringkas (<= 46 karakter per baris, maksimal 2 baris visual) dan tempatkan [[N]] di jeda frasa alami."
+chunking:
+  chunk_size: 0
+  context_lines: 0
+ass_policy:
+  translate_categories:
+    - dialogue
+    - sign
+    - title
+    - lyrics
+  include_lyrics_by_default: true
+  deduplicate_layers: true
+  bilingual_lyrics_styles:
+    - Lyrics 2
+  font_aliases:
+    VistaSansReg: Vista Sans OT
+qa:
+  max_cps: 24.0
+  max_line_chars: 52
+  warn_english_leakage: true
+glossary:
+  terms:
+    Stand user: pengguna Stand
+    Stand users: pengguna Stand
+    evil spirit: roh jahat
+    flesh bud: tunas daging
+    Speedwagon Foundation: Yayasan Speedwagon
+    nine Egyptian gods: sembilan dewa Mesir
+    Lord DIO: Tuan DIO
+    Lord Dio: Tuan DIO
+    Master Joseph: Tuan Joseph
+    Madam Joestar: Nyonya Joestar
+    Madam: Nyonya
+    Old Man Joseph: Pak Tua Joseph
+    Gramps: Kakek
+    Next Episode: Episode Berikutnya
+    Part 1: Bagian 1
+    Part 2: Bagian 2
+    Part 3: Bagian 3
+    "Stand Power:": "Kekuatan Stand:"
+    "Power:": "Kekuatan:"
+    "Speed:": "Kecepatan:"
+    "Range:": "Jangkauan:"
+    "Durability:": "Daya Tahan:"
+    "Precision:": "Ketepatan:"
+    "Growth Potential:": "Potensi Berkembang:"
+    Unable To Recover: Tak Bisa Bangkit Lagi
+    Unable to Recover: Tak Bisa Bangkit Lagi
+    Retires Without A Fight: Tumbang Tanpa Bertarung
+    Retired: Tumbang
+    Suffering Utter Defeat: Kalah Telak
+    Menacing: Mengancam
+    Rumble: Gemuruh
+    Fortune be with you: Semoga beruntung
+    Ghost Ship: Kapal Hantu
+    Emerald Splash: Percikan Zamrud
+    Star Finger: Jemari Bintang
+    Red Bind: Kekangan Merah
+    Crossfire Hurricane Special: Badai Salib Api Spesial
+    Crossfire Hurricane: Badai Salib Api
+    Cross Fire Hurricane: Badai Salib Api
+    Hierophant's barrier: Penghalang Hierophant
+    Time Stop: Penghentian Waktu
+    Tiger Balm Garden: Taman Tiger Balm
+    Singapore Station: Stasiun Singapura
+    Valley of the Kings: Lembah Para Raja
+    Oingo Boingo Brothers: Oingo Boingo Bersaudara
+    Hol Horse Boingo Duo: "Duo Hol Horse & Boingo"
+    Egypt Arc: Arc Mesir
+    Canary Islands: Kepulauan Canary
+    Old Cairo: Kairo Lama
+    Cairo: Kairo
+    Red Sea: Laut Merah
+    Arabian Sea: Laut Arab
+    Indus River: Sungai Indus
+    Nile: Sungai Nil
+    Egypt: Mesir
+    Japan: Jepang
+    Japanese: Jepang
+    France: Prancis
+    French: Prancis
+    England: Inggris
+    English: Inggris
+    America: Amerika
+    American: Amerika
+    Saudi Arabia: Arab Saudi
+    Iraq: Irak
+    Singapore: Singapura
+    F★Mega: F*Mega
+  do_not_translate:
+    - JoJo
+    - Jotaro
+    - Kujo
+    - Kujo Jotaro
+    - Jotaro Kujo
+    - Joseph
+    - Joseph Joestar
+    - Jonathan
+    - Jonathan Joestar
+    - Joestar
+    - Holy
+    - Suzi
+    - Suzi Q
+    - Roses
+    - Seiko
+    - Avdol
+    - Muhammad Avdol
+    - Kakyoin
+    - Kakyoin Noriaki
+    - Noriaki Kakyoin
+    - Polnareff
+    - Jean Pierre Polnareff
+    - Iggy
+    - DIO
+    - Dio
+    - Speedwagon
+    - Anne
+    - Sherry
+    - Gray Fly
+    - Captain Tennille
+    - Forever
+    - Devo
+    - Rubber Soul
+    - J. Geil
+    - Hol Horse
+    - Nena
+    - ZZ
+    - Enya
+    - Steely Dan
+    - Arabia Fats
+    - Mannish Boy
+    - Cameo
+    - Midler
+    - N'Doul
+    - Oingo
+    - Boingo
+    - Chaka
+    - Khan
+    - Mariah
+    - Alessi
+    - D'Arby
+    - Daniel J. D'Arby
+    - Telence T. D'Arby
+    - Pet Shop
+    - Kenny G.
+    - Vanilla Ice
+    - Nukesaku
+    - Wilson Phillips
+    - Stand
+    - Star Platinum
+    - Hermit Purple
+    - Magician's Red
+    - Hierophant Green
+    - Hierophant
+    - Silver Chariot
+    - Chariot
+    - The Fool
+    - The World
+    - Tower of Gray
+    - Dark Blue Moon
+    - Strength
+    - Ebony Devil
+    - Yellow Temperance
+    - Hanged Man
+    - Emperor
+    - Empress
+    - Wheel of Fortune
+    - Justice
+    - Lovers
+    - Sun
+    - Death Thirteen
+    - Judgement
+    - High Priestess
+    - Geb
+    - Khnum
+    - Tohth
+    - Thoth
+    - Anubis
+    - Bastet
+    - Sethan
+    - Osiris
+    - Horus
+    - Atum
+    - Tenore Sax
+    - Cream
+    - Hamon
+    - Overdrive
+    - Tarot
+    - Ora
+    - Muda
+    - Hora
+    - Rero
+    - Pantsu Maru Mie
+    - Cessna
+    - Red Dragons
+    - Tokyo
+    - Hong Kong
+    - Bangkok
+    - Hanoi
+    - Ho Chi Minh
+    - Calcutta
+    - Varanasi
+    - Delhi
+    - Karachi
+    - Abu Dhabi
+    - Aswan
+    - New York
+    - India
+    - Pakistan
+    - Iran
+    - Sudan
+lyrics_file: jojo-s2-lyrics.yaml

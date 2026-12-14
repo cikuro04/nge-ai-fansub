@@ -1,0 +1,238 @@
+name: jojo-s5
+extends: default
+description: Profil penerjemahan subtitle JoJo's Bizarre Adventure Season 5 / Part 6 - Stone Ocean (English -> Indonesia)
+style_guide:
+  tone: fansub_natural
+  summary: >
+    Terjemahan JoJo's Bizarre Adventure Season 5 / Part 6 (Stone Ocean) bergaya
+    fansub tegas, ekspresif, hidup, dan enak dibaca.
+    Jolyne berbicara tegas, berani, sedikit kasar/ceplas-ceplos, namun tulus terhadap
+    sekutu dan ayahnya ("aku/kau" kasual, "saya/Anda" kepada sipir atau pihak resmi).
+    Jotaro berbicara singkat, dingin, dan berwibawa.
+    Hermes berbicara santai, setia kawan, dan berapi-api.
+    Foo Fighters (F.F.) berbicara polos namun antusias.
+    Weather Report berbicara tenang, datar, dan misterius.
+    Anasui berbicara obsesif dan blak-blakan.
+    Pucci berbicara tenang, khidmat, dan filosofis.
+  rules:
+    - "Pertahankan nama tokoh, nama Stand, nama penjara/lokasi penting, serta istilah kanonik JoJo sesuai glossary."
+    - "Gunakan terjemahan istilah Stand dan umum JoJo secara konsisten: Stand user -> pengguna Stand, Speedwagon Foundation -> Yayasan Speedwagon, Stand Cry -> Teriakan Stand, DISC -> DISC, Memory DISC -> DISC Memori, Stand DISC -> DISC Stand, Father Pucci -> Pastor Pucci, Green Dolphin Street Prison -> Penjara Green Dolphin Street, Disciplinary Wing -> Blok Disiplin, Ultra Security House Unit -> Sel Isolasi Keamanan Maksimum, Heaven -> Surga."
+    - "Lirik OP1 (STONE OCEAN) & OP2 (Heaven's falling down) memiliki track romaji terpisah (OPjapanese / OP2japanese): biarkan track romaji tetap utuh apa adanya, dan terjemahkan track Inggris (OPen, OP2en, EDPart1) dengan gaya puitis & mengalir."
+    - "Ikuti konvensi label & eyecatch: Next Episode -> Episode Berikutnya, Part 1/2/3 -> Bagian 1/2/3, Power/Speed/Range/Durability/Precision/Growth Potential -> Kekuatan/Kecepatan/Jangkauan/Daya Tahan/Ketepatan/Potensi Berkembang, Unable To Recover -> Tak Bisa Bangkit Lagi, Retired -> Tumbang, The End -> Tamat."
+    - "Gunakan 'aku' dan 'kau' untuk dialog antar rekan maupun pertarungan; gunakan 'saya'/'Anda' atau sapaan sesuai hierarki penjara/resmi."
+    - "Hindari bahasa gaul Jakarta (nggak, gak, gimana, bikin, udah, aja, gue, lo), diksi sastra/kaku yang berlebihan untuk dialog lisan, maupun bentuk kaku tertulis (-lah, memutuskan untuk...)."
+    - "Padatkan terjemahan agar ringkas (<= 46 karakter per baris, maksimal 2 baris visual) dan tempatkan [[N]] di jeda frasa alami."
+    - "Konsistensi catchphrase & teknik khas: 'Good grief' / 'Give me a break' (Jolyne/Jotaro) -> 'Dasar merepotkan...', 'Count prime numbers' -> 'Hitunglah bilangan prima', 'Do you believe in gravity?' -> 'Apakah kau percaya pada \"gravitasi\"?', 'One step closer to Heaven' -> 'Selangkah lebih dekat menuju Surga', 'Domine quo vadis?' -> pertahankan Latinnya, 'Zero Gravity' -> 'Gravitasi Nol', 'Neutral Zone' -> 'Zona Netral', 'Pure Oxygen' -> 'Oksigen Murni'."
+chunking:
+  chunk_size: 0
+  context_lines: 0
+ass_policy:
+  translate_categories:
+    - dialogue
+    - sign
+    - title
+    - lyrics
+  include_lyrics_by_default: true
+  deduplicate_layers: true
+  bilingual_lyrics_styles:
+    - ED Lyrics
+  simplify_next_episode: true
+  font_aliases: {}
+qa:
+  max_cps: 24.0
+  max_line_chars: 52
+  warn_english_leakage: true
+glossary:
+  terms:
+    Stand user: pengguna Stand
+    Stand users: pengguna Stand
+    Speedwagon Foundation: Yayasan Speedwagon
+    Next Episode: Episode Berikutnya
+    Part 1: Bagian 1
+    Part 2: Bagian 2
+    Part 3: Bagian 3
+    Part 4: Bagian 4
+    Part 5: Bagian 5
+    Part 6: Bagian 6
+    "Stand Power:": "Kekuatan Stand:"
+    "Power:": "Kekuatan:"
+    "Speed:": "Kecepatan:"
+    "Range:": "Jangkauan:"
+    "Durability:": "Daya Tahan:"
+    "Precision:": "Ketepatan:"
+    "Growth Potential:": "Potensi Berkembang:"
+    POWER: KEKUATAN
+    SPEED: KECEPATAN
+    RANGE: JANGKAUAN
+    DURABILITY: DAYA TAHAN
+    PRECISION: KETEPATAN
+    NONE: NIHIL
+    Unable To Recover: Tak Bisa Bangkit Lagi
+    Unable to Recover: Tak Bisa Bangkit Lagi
+    Retires Without A Fight: Tumbang Tanpa Bertarung
+    Retired: Tumbang
+    Suffering Utter Defeat: Kalah Telak
+    Menacing: Mengancam
+    Rumble: Gemuruh
+    The End: Tamat
+    Bow and Arrow: Busur dan Panah
+    bow and arrow: busur dan panah
+    Father Pucci: Pastor Pucci
+    Green Dolphin Street Prison: Penjara Green Dolphin Street
+    Disciplinary Wing: Blok Disiplin
+    Ultra Security House Unit: Sel Isolasi Keamanan Maksimum
+    Memory DISC: DISC Memori
+    Stand DISC: DISC Stand
+    DISC: DISC
+    DISCs: DISC
+    Mr. Jotaro: Pak Jotaro
+    DIO's Bone: Tulang DIO
+    DIO's Notebook: Catatan DIO
+    Heaven Plan: Rencana Surga
+    Ghost Room: Ruang Hantu
+    Female Wing: Blok Tahanan Wanita
+    Male Wing: Blok Tahanan Pria
+    Visitor's Room: Ruang Kunjungan
+    36 Sinners: 36 Pendosa
+    14 Phrases: 14 Kata Kunci
+    Möbius Strip: Pita Möbius
+    Time Acceleration: Percepatan Waktu
+    Kennedy Space Center: Pusat Antariksa Kennedy
+    Operation Savage Garden: Operasi Savage Garden
+    Visitor Center: Pusat Pengunjung
+    Punishment Ward: Blok Hukuman
+    New Moon: Bulan Baru
+    Snow White: Putri Salju
+    Zero Gravity: Gravitasi Nol
+    zero gravity: gravitasi nol
+    Neutral Zone: Zona Netral
+    Pure Oxygen: Oksigen Murni
+    Debt Collector: Penagih Utang
+    Good grief: Dasar merepotkan
+  do_not_translate:
+    - Stand
+    - Stone Ocean
+    - JoJo
+    - Ora Ora
+    - Ora Ora Ora
+    - Ora Ora Ora Ora
+    - Feng Shui
+    - Pi-chan
+    - Van Gogh
+    - Orlando
+    - Apollo
+    - Johngalli
+    - Jolyne
+    - Jolyne Cujoh
+    - Cujoh Jolyne
+    - Jotaro
+    - Jotaro Kujo
+    - Kujo Jotaro
+    - Ermes
+    - Ermes Costello
+    - Hermes
+    - Hermes Costello
+    - Foo Fighters
+    - F.F.
+    - Atroe
+    - Emporio
+    - Emporio Alnino
+    - Weather
+    - Weather Report
+    - Heavy Weather
+    - Wes Bluemarine
+    - Domenico Pucci
+    - Narciso Anasui
+    - Anasui
+    - Enrico Pucci
+    - Pucci
+    - Dio
+    - DIO
+    - Joestar
+    - Stone Free
+    - Star Platinum
+    - "Star Platinum: The World"
+    - "Star Platinum: The World!"
+    - "Get away from (Stone Ocean)"
+    - "Get away from (Stone O cean)"
+    - "I don't wanna say (There's no chance)"
+    - "Let's get started, Count (1, 2, 3)"
+    - "Take me faraway! (Fly! Stone Free)"
+    - "I don't stop beatin'"
+    - "Don't stop beatin'"
+    - "Don't stop beating 'em up"
+    - "Destiny is mine"
+    - "Shoot a thread of light"
+    - "Guide me through"
+    - "Heaven's falling down"
+    - "Getting through"
+    - "subete no mirai togirenu you ni"
+    - "I'll be the roundabout"
+    - "The words will make you out 'n' out"
+    - "I'll spend the day your way"
+    - "Call it morning driving through the sound and"
+    - "In and out the valley"
+    - "The music dance and sing"
+    - "They make the children really ring"
+    - "In and around the lake"
+    - "Mountains come out of the sky"
+    - "and they stand there"
+    - "One mile over we'll be there and we'll see you"
+    - "Ten true summers we'll be there and laughing too"
+    - "Twenty-four before my love you'll see I'll be"
+    - The World
+    - Kiss
+    - Burning Down the House
+    - Diver Down
+    - Whitesnake
+    - C-Moon
+    - C-MOON
+    - Made in Heaven
+    - Goo Goo Dolls
+    - Manhattan Transfer
+    - Highway to Hell
+    - Marilyn Manson
+    - Jumpin' Jack Flash
+    - Limp Bizkit
+    - Survivor
+    - Planet Waves
+    - Dragon's Dream
+    - Yo-Yo Ma
+    - Green, Green Grass of Home
+    - Jail House Lock
+    - Bohemian Rhapsody
+    - Sky High
+    - Under World
+    - Green Baby
+    - Savage Garden
+    - Green Dolphin Street
+    - Cape Canaveral
+    - Gwess
+    - Johngalli A.
+    - Thunder McQueen
+    - Miraschon
+    - Lang Rangler
+    - Sports Maxx
+    - Viviano Westwood
+    - Kenzou
+    - D an G
+    - Guccio
+    - Miuccia Miuller
+    - Miu Miu
+    - Ungalo
+    - Rikiel
+    - Donatello Versus
+    - Versus
+    - Perla
+    - Perla Pucci
+    - Gloria
+    - Gloria Costello
+    - Romeo
+    - Romeo Jisso
+    - Loccobarocco
+    - Charlotte
+    - Sonny Likir
+    - Irene
+    - Anakiss
+    - Eldis
+    - Rods

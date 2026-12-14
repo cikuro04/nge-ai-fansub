@@ -1,0 +1,300 @@
+name: jojo-s3
+extends: default
+description: Profil penerjemahan subtitle JoJo's Bizarre Adventure Season 3 - Diamond is Unbreakable (English -> Indonesia)
+style_guide:
+  tone: fansub_natural
+  summary: >
+    Terjemahan JoJo's Bizarre Adventure Season 3 / Part 4 (Diamond is Unbreakable) bergaya
+    fansub tegas, ekspresif, hidup, dan enak dibaca.
+    Josuke berbicara santai, ramah, agak tengil/slengean khas anak SMA (aku/kau), namun
+    langsung galak saat gaya rambutnya dihina atau bertarung.
+    Koichi berbicara sopan, agak gugup di awal, menggunakan saya/aku sesuai lawan bicara.
+    Okuyasu berbicara ceplas-ceplos, polos, sedikit bloon, dan penuh semangat.
+    Jotaro tetap singkat, dingin, berwibawa ("Merepotkan saja..." untuk "Gimme a break").
+    Joseph kini tua renta dan sering bingung/pelupa namun tetap hangat.
+    Kishibe Rohan berbicara angkuh, eksentrik, tajam, dan perfeksionis.
+    Kira Yoshikage berbicara tenang, rapi, formal-dingin ("saya/Anda" di luar, namun dingin
+    dan kejam saat identitasnya terancam).
+  rules:
+    - "Pertahankan nama tokoh, nama Stand, tempat unik di Morioh, dan istilah kanonik JoJo sesuai glossary (Josuke, Koichi, Okuyasu, Jotaro, Joseph, Rohan, Kira Yoshikage, Shigechi, Yukako, Hayato, Reimi, Tonio, Morioh, Crazy Diamond, Star Platinum, Hermit Purple, The World, The Hand, Echoes, Killer Queen, Sheer Heart Attack, Bites the Dust, Heaven's Door, Harvest, Red Hot Chili Pepper, Ora, Dorarara)."
+    - "Gunakan terjemahan istilah Stand dan jurus secara konsisten: Stand user -> pengguna Stand, Speedwagon Foundation -> Yayasan Speedwagon, Primary/Secondary/Tertiary Bomb -> Bom Pertama/Kedua/Ketiga, contact bomb -> bom sentuh, air bullet -> peluru udara, air bullet bomb -> bom gelembung udara, safety lock -> kunci pengaman, homing bomb -> bom pelacak, Green Beret -> Baret Hijau, Time Stop -> Penghentian Waktu, Stand Cry -> Teriakan Stand, ACT1/ACT2/ACT3 & 3 Freeze tetap."
+    - "Gunakan sapaan konsisten: Mr. Jotaro/Josuke/Okuyasu -> Mas Jotaro/Mas Josuke/Mas Okuyasu; Mr. Rohan -> 'Komikus Rohan' (atau 'Sensei' untuk editor) bila diucapkan oleh Koichi/Hazamada/Ken/editor, dan 'Mas Rohan' bila diucapkan oleh Josuke/Okuyasu/Tamami/warga; Mr. Joestar -> Tuan Joestar; Master Koichi -> Tuan Koichi; Gramps -> Kakek; Papa/Mama tetap."
+    - "Gunakan terjemahan lokasi Morioh sesuai kesepakatan: Morioh Landmark -> Ikon Wisata Morioh, Centipede Shoes -> Mukade Shoe Store, Transmission Tower -> Menara Sutet, Ghost Girl's Alleyway -> Gang Gadis Hantu, The Angelo Rock -> Batu Angelo, Boing-Boing Cape -> Tanjung Boing-Boing, Kunimi Pass Cemetery -> Pemakaman Bukit Kunimi, Twin Forest Tunnel -> Terowongan Hutan Kembar."
+    - "Terjemahkan judul episode utama (Title Part 4*) dengan mempertahankan nama Stand berbahasa Inggris (kecuali Ep 37-38: 'Crazy Diamond Tak Terhancurkan, Bagian 1/2'), Ep 26: 'Kemunculan Bocah Suit!', Ep 39: 'Selamat Tinggal, Morioh - Jiwa Berhati Emas', dan The End -> Tamat."
+    - "Gunakan 'aku' dan 'kau' untuk dialog antar rekan sebaya/SMA maupun pertarungan; gunakan 'saya'/'Anda' atau sapaan hormat ('Tuan Joestar', 'Pak Kira', 'Bu Murakami', 'Mas Jotaro', 'Komikus Rohan') sesuai hubungan karakter dan situasi."
+    - "Hindari bahasa gaul Jakarta (nggak, gak, gimana, bikin, udah, aja, gue, lo), diksi sastra/kaku yang berlebihan untuk dialog lisan (seperti 'memekakkan telinga', gunakan 'berisik sekali' atau 'sangat mengganggu'), maupun bentuk kaku tertulis (-lah, memutuskan untuk...)."
+    - "Pertahankan tanda hubung '-' di dalam placeholder tag seperti [[T0]]-[[T1]] (jangan ubah ke em-dash '—' karena tag \\fscx300 akan melebarkannya 3x lipat), dan hindari menyisipkan em-dash '—' di tengah kalimat dialog."
+    - "Padatkan terjemahan agar ringkas (<= 46 karakter per baris, maksimal 2 baris visual) dan tempatkan [[N]] di jeda frasa alami."
+chunking:
+  chunk_size: 0
+  context_lines: 0
+ass_policy:
+  translate_categories:
+    - dialogue
+    - sign
+    - title
+    - lyrics
+  include_lyrics_by_default: true
+  deduplicate_layers: true
+  bilingual_lyrics_styles:
+    - ED Lyrics
+  bilingual_top_only_lyrics:
+    style_pair: ["Part 4 OP3 Japanese", "Part 4 OP3 English"]
+    lines:
+      "Let the voice of love take you higher!": "Biarkan suara cinta membawamu lebih tinggi!"
+      "Let the joy of love give you an answer!": "Biarkan sukacita cinta memberimu jawaban!"
+      "1999 Bizarre Summer": "Musim Panas Aneh 1999"
+      "Great Days": "Hari-Hari Hebat"
+      "Great Days!": "Hari-Hari Hebat!"
+  simplify_next_episode: true
+  non_translatable_styles:
+    - Episode 17 Typesetting 7
+  font_aliases:
+    Bell Gothic Black: Bell Gothic Std Black
+    Wild Words: CC Wild Words
+    Woodland ITC: WoodlandLtITC TT
+    H_Valkyria_ED: SketchFlow Print
+qa:
+  max_cps: 24.0
+  max_line_chars: 52
+  warn_english_leakage: true
+glossary:
+  terms:
+    Stand user: pengguna Stand
+    Stand users: pengguna Stand
+    Speedwagon Foundation: Yayasan Speedwagon
+    Next Episode: Episode Berikutnya
+    Part 1: Bagian 1
+    Part 2: Bagian 2
+    Part 3: Bagian 3
+    Part 4: Bagian 4
+    "Stand Power:": "Kekuatan Stand:"
+    "Power:": "Kekuatan:"
+    "Speed:": "Kecepatan:"
+    "Range:": "Jangkauan:"
+    "Durability:": "Daya Tahan:"
+    "Precision:": "Ketepatan:"
+    "Growth Potential:": "Potensi Berkembang:"
+    Unable To Recover: Tak Bisa Bangkit Lagi
+    Unable to Recover: Tak Bisa Bangkit Lagi
+    Retires Without A Fight: Tumbang Tanpa Bertarung
+    Retired: Tumbang
+    Suffering Utter Defeat: Kalah Telak
+    Menacing: Mengancam
+    Rumble: Gemuruh
+    The End: Tamat
+    Primary Bomb: Bom Pertama
+    Secondary Bomb: Bom Kedua
+    Tertiary Bomb: Bom Ketiga
+    contact bomb: bom sentuh
+    air bullet bomb: bom gelembung udara
+    air bullet: peluru udara
+    safety lock: kunci pengaman
+    homing bomb: bom pelacak
+    Green Beret: Baret Hijau
+    Time Stop: Penghentian Waktu
+    Stand Cry: Teriakan Stand
+    Star Finger: Jemari Bintang
+    "Finishing Blow: Echoes 3 Freeze!": "Serangan Pamungkas: Echoes 3 Freeze!"
+    "Primary bomb! Switch on!": "Bom Pertama! Nyalakan sakelarnya!"
+    Bow and Arrow: Busur dan Panah
+    bow and arrow: busur dan panah
+    Mr. Jotaro: Mas Jotaro
+    Mr. Josuke: Mas Josuke
+    Mr. Okuyasu: Mas Okuyasu
+    Mr. Joestar: Tuan Joestar
+    Mr. Joseph: Tuan Joseph
+    Mr. Kira: Pak Kira
+    Mr. Morishita: Pak Morishita
+    Mr. Kinoshita: Pak Kinoshita
+    Ms. Murakami: Bu Murakami
+    Master Koichi: Tuan Koichi
+    Gramps: Kakek
+    New Morioh Landmark: Ikon Wisata Baru Morioh
+    Morioh Landmark: Ikon Wisata Morioh
+    Centipede Shoes: Mukade Shoe Store
+    The Man Living on the Transmission Tower: Pria Penghuni Menara Sutet
+    Transmission Tower: Menara Sutet
+    Ghost Girl's Alleyway: Gang Gadis Hantu
+    Reimi's alley: Gang Reimi
+    The Angelo Rock: Batu Angelo
+    Angelo Rock: Batu Angelo
+    Stone of Angelo: Batu Angelo
+    Boing-Boing Cape: Tanjung Boing-Boing
+    Kunimi Pass Cemetery: Pemakaman Bukit Kunimi
+    Kunimi Pass: Jalur Kunimi
+    Twin Forest Tunnel: Terowongan Hutan Kembar
+    Jozenji Street: Jalan Jozenji
+    Kotodai 2nd Street: Jalan Kotodai 2
+    Budogaoka High School: SMA Budogaoka
+    Budogaoka Middle School: SMP Budogaoka
+    Budogaoka Bank: Bank Budogaoka
+    Budogaoka General Hospital: RSU Budogaoka
+    Budogaoka Hospital: RS Budogaoka
+    Red Cross Hospital: RS Palang Merah
+    Morioh Station: Stasiun Morioh
+    Yohee Station: Stasiun Yohee
+    Morioh Grand Hotel: Hotel Grand Morioh
+    Tailor Tanaka: Penjahit Tanaka
+    Arisugawa Soba Shop: Kedai Soba Arisugawa
+    Kisara Drugstore: Apotek Kisara
+    Owson Convenience Store: Minimarket Owson
+    S city: Kota S
+    Trattoria Trussardi: Trattoria Trussardi
+    Salon Cinderella: Salon Cinderella
+    Kaei Era: Era Kaei
+    Showa Period: Periode Showa
+    Fairy Godmother: Ibu Peri
+    Rock, Paper, Scissors: Batu, Gunting, Kertas
+    Magellanic Clouds: Awan Magellan
+    You Are Here: Anda Di Sini
+    No Trespassing: Dilarang Masuk
+    Look Carefully: Perhatikan Baik-baik
+    Rock Paper Scissors Kid is Coming!: Kemunculan Bocah Suit!
+    Crazy Diamond is Unbreakable, Part 1: Crazy Diamond Tak Terhancurkan, Bagian 1
+    Crazy Diamond is Unbreakable Part 1: Crazy Diamond Tak Terhancurkan, Bagian 1
+    Crazy Diamond is Unbreakable, Part 2: Crazy Diamond Tak Terhancurkan, Bagian 2
+    Goodbye, Morioh - The Heart of Gold: Selamat Tinggal, Morioh - Jiwa Berhati Emas
+    Japan: Jepang
+    Japanese: Jepang
+    Italy: Italia
+    Italian: Italia
+    America: Amerika
+    American: Amerika
+    England: Inggris
+    English: Inggris
+    France: Prancis
+    French: Prancis
+  do_not_translate:
+    - JoJo
+    - Josuke
+    - Higashikata
+    - Higashikata Josuke
+    - Tomoko
+    - Higashikata Tomoko
+    - Ryohei
+    - Higashikata Ryohei
+    - Jotaro
+    - Kujo
+    - Kujo Jotaro
+    - Joseph
+    - Joseph Joestar
+    - Joestar
+    - Koichi
+    - Hirose
+    - Hirose Koichi
+    - Okuyasu
+    - Nijimura
+    - Nijimura Okuyasu
+    - Keicho
+    - Nijimura Keicho
+    - Rohan
+    - Kishibe
+    - Kishibe Rohan
+    - Pink Dark Boy
+    - Kira
+    - Kira Yoshikage
+    - Yoshikage
+    - Yoshihiro
+    - Kawajiri
+    - Kawajiri Kosaku
+    - Kawajiri Hayato
+    - Hayato
+    - Shinobu
+    - Yukako
+    - Yamagishi
+    - Yamagishi Yukako
+    - Shigechi
+    - Shigekiyo
+    - Yangu Shigekiyo
+    - Tonio
+    - Tonio Trussardi
+    - Angelo
+    - Katagiri Anjuro
+    - Tamami
+    - Kobayashi Tamami
+    - Hazamada
+    - Hazamada Toshikazu
+    - Otoishi
+    - Otoishi Akira
+    - Reimi
+    - Sugimoto Reimi
+    - Arnold
+    - Tsuji Aya
+    - Aya
+    - Fungami Yuya
+    - Yuya
+    - Mikitaka
+    - Hazekura Mikitaka
+    - Kanedaichi Toyohiro
+    - Kinoto Masazo
+    - Oyanagi Ken
+    - Morishita
+    - Morishita Ichiro
+    - Kai Harada
+    - Yutie Pie
+    - Rio
+    - Osomatsu
+    - Yoshioka
+    - Masaji
+    - Christopher Columbus
+    - DIO
+    - Dio
+    - Morioh
+    - Morioh-cho
+    - Kame Yu
+    - Owson
+    - Jozenji
+    - Kotodai
+    - Pepsi
+    - Calpis Water
+    - Perman
+    - Shonen Jump
+    - Taisho
+    - Cee-lo
+    - Old Maid
+    - Apache
+    - Papa
+    - Mama
+    - Stand
+    - Crazy Diamond
+    - Star Platinum
+    - Hermit Purple
+    - The World
+    - The Hand
+    - Echoes
+    - ACT1
+    - ACT2
+    - ACT3
+    - 3 Freeze
+    - Echoes 3 Freeze
+    - Killer Queen
+    - Sheer Heart Attack
+    - Bites the Dust
+    - Aqua Necklace
+    - Bad Company
+    - Red Hot Chili Pepper
+    - Chili Pepper
+    - The Lock
+    - Surface
+    - Love Deluxe
+    - Pearl Jam
+    - Achtung Baby
+    - Heaven's Door
+    - Ratt
+    - Harvest
+    - Cinderella
+    - Atom Heart Father
+    - Boy II Man
+    - Earth Wind and Fire
+    - Highway Star
+    - Stray Cat
+    - Super Fly
+    - Enigma
+    - Cheap Trick
+    - Ora
+    - Dorarara
+    - Crazy Noisy Bizarre Town
+    - Great Days
+    - 1999 Bizarre Summer
+lyrics_file: jojo-s3-lyrics.yaml

@@ -1,0 +1,101 @@
+name: jojo-ova
+extends: default
+description: Profil penerjemahan subtitle JoJo's Bizarre Adventure OVA 1993 & 2000 (English -> Indonesia)
+
+style_guide:
+  tone: fansub_natural
+  summary: >
+    Terjemahan JoJo's Bizarre Adventure (Stardust Crusaders OVA 1993 & 2000) bergaya
+    fansub tegas, ekspresif, dan enak dibaca. Jotaro berbicara singkat, dingin, dan ketus
+    (aku/kau). Joseph ekspresif dan ceplas-ceplos. Avdol dan Kakyoin lebih teratur dan
+    sopan terhadap Tuan Joestar/orang tua. Polnareff blak-blakan dan emosional.
+    Dio dan musuh berbicara angkuh dan dramatis; pengikut Dio menyebutnya "Tuan Dio".
+  rules:
+    - "Normalkan ejaan nama khas lokalisasi OVA ke ejaan kanonik JoJo: Iggi -> Iggy, Holley -> Holly, J. Gail -> J. Geil, N-Yah -> Enya, Iced (pengikut Dio, bukan 'iced tea') -> Vanilla Ice."
+    - "Gunakan terjemahan jurus dan istilah konsisten dengan Stardust Crusaders (kecuali Wave Energy -> Hamon): Star Finger -> Jemari Bintang, Emerald Splash -> Percikan Zamrud, Hierophant's barrier -> Penghalang Hierophant, Red Bind -> Kekangan Merah, Cross Fire Hurricane / CFH -> Badai Salib Api, Cross Fire! -> Salib Api!, Bud of Flesh -> Tunas Daging, Speed Wagon Foundation -> Yayasan Speedwagon, The Nine Egyptian Gods of Prosperity -> Sembilan Dewa Agung Mesir."
+    - "Pertahankan nama Stand, kartu Tarot, dan nama tokoh utama dalam bahasa Inggris/kanonik (Stand, Star Platinum, The World, Hierophant Green, Magician's Red, Silver Chariot, Hermit Purple, The Fool, The Emperor, The Hanged Man, Justice, The Star, Ora, Muda)."
+    - "Gunakan 'aku' dan 'kau' untuk dialog pertarungan dan antar rekan sebaya; gunakan 'Tuan Joestar' / 'Pak' atau bahasa lebih sopan sesuai konteks hubungan karakter (mis. Avdol/Kakyoin kepada Joseph, pelayan/bawahan kepada atasan)."
+    - "Hindari bahasa gaul Jakarta (nggak, gak, gimana, bikin, udah, aja) maupun bentuk kaku tertulis (-lah, memutuskan untuk...)."
+    - "Padatkan terjemahan agar ringkas (<= 46 karakter per baris, maksimal 2 baris visual) dan tempatkan [[N]] di jeda frasa alami."
+
+chunking:
+  chunk_size: 0
+  context_lines: 0
+
+ass_policy:
+  translate_categories:
+    - dialogue
+    - sign
+    - title
+  include_lyrics_by_default: false
+  deduplicate_layers: true
+
+qa:
+  max_cps: 24.0
+  max_line_chars: 52
+  warn_english_leakage: true
+
+glossary:
+  terms:
+    Cross Fire Hurricane: Badai Salib Api
+    CFH: Badai Salib Api
+    Emerald Splash: Percikan Zamrud
+    Hierophant's barrier: Penghalang Hierophant
+    Red Bind: Kekangan Merah
+    Star Finger: Jemari Bintang
+    Wave Energy: Hamon
+    Bud of Flesh: Tunas Daging
+    Speed Wagon Foundation: Yayasan Speedwagon
+    The Nine Egyptian Gods of Prosperity: Sembilan Dewa Agung Mesir
+    God of Geb: Dewa Geb
+    Stand users: pengguna Stand
+    Stand user: pengguna Stand
+    Lord Dio: Tuan Dio
+    Iggi: Iggy
+    Holley: Holly
+    J. Gail: J. Geil
+    N-Yah: Enya
+    Old Cairo: Kairo Lama
+    Cairo: Kairo
+    Red Sea: Laut Merah
+    Egypt: Mesir
+    Japan: Jepang
+    France: Prancis
+  do_not_translate:
+    - Jotaro
+    - KUJO Jotaro
+    - Joseph
+    - Joseph Joestar
+    - Jonathan Joestar
+    - Joestar
+    - JoJo
+    - Avdol
+    - Kakyoin
+    - KAKYOIN Noriaki
+    - Polnareff
+    - Jean-Pierre
+    - Dio
+    - Hol Horse
+    - D'Arby
+    - Daniel J. D'Arby
+    - Barby
+    - Orby
+    - Stand
+    - Star Platinum
+    - The World
+    - Hierophant Green
+    - Hierophant
+    - Magician's Red
+    - Silver Chariot
+    - Chariot
+    - Hermit Purple
+    - The Fool
+    - The Emperor
+    - The Hanged Man
+    - Hanged Man
+    - Justice
+    - The Star
+    - Aswan
+    - New York
+    - California
+    - India

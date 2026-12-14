@@ -1,0 +1,161 @@
+name: gurren-lagann
+extends: default
+description: Profil penerjemahan subtitle Tengen Toppa Gurren Lagann (Series + 2 Movies, English -> Indonesia)
+style_guide:
+  tone: fansub_natural
+  summary: >
+    Terjemahan Tengen Toppa Gurren Lagann bergaya fansub penuh semangat, lantang,
+    dramatis, sekaligus alami dan enak dibaca. Kamina berbicara berapi-api,
+    percaya diri, dan penuh karisma (dipanggil "Abang" / "Bang" oleh Simon dan
+    anggota Brigade Gurren); Simon di awal ragu-ragu lalu tumbuh tegas dan penuh
+    tekad; Yoko sigap, lugas, dan peduli; Nia sopan, polos, dan tulus; Rossiu
+    formal dan rasional; Lordgenome berwibawa dan dingin; Viral angkuh ala
+    prajurit Beastman.
+  rules:
+  - Panggilan "Bro" / "Aniki" kepada Kamina diterjemahkan menjadi "Bang" / "Abang"
+    (mis. "Bang Kamina", "Abang").
+  - Gunakan 'aku' dan 'kau' untuk dialog kasual/pertarungan; gunakan 'saya'/'Anda'
+    atau sapaan hormat ('Tuan', 'Yang Mulia') bila konteks formal/pemerintahan/militer
+    atau Nia ke orang yang dihormati.
+  - Hindari bahasa gaul Jakarta (nggak, gak, gimana, bikin, udah, aja, gue, lo) maupun
+    bentuk kaku tertulis (-lah, memutuskan untuk...).
+  - Terjemahan lirik (OP/ED) bergaya puitis dan mengalir dengan makna tetap akurat.
+  - Padatkan terjemahan agar ringkas (<= 46 karakter per baris, maksimal 2 baris visual)
+    dan tempatkan [[N]] di jeda frasa alami.
+chunking:
+  chunk_size: 0
+  context_lines: 0
+ass_policy:
+  translate_categories:
+  - dialogue
+  - sign
+  - title
+  - lyrics
+  include_lyrics_by_default: true
+  deduplicate_layers: true
+  collapse_karaoke_lyrics: false
+qa:
+  max_cps: 24.0
+  max_line_chars: 52
+  warn_english_leakage: true
+glossary:
+  terms:
+    Spiral Power: Kekuatan Spiral
+    Spiral Energy: Energi Spiral
+    Spiral King: Raja Spiral
+    Spiral Monitor: Monitor Spiral
+    Super Spiral Engine: Mesin Super Spiral
+    Super Spiral missiles: Rudal Super Spiral
+    Super Spiral Missiles: Rudal Super Spiral
+    Probability Alteration Missiles: Rudal Pengubah Probabilitas
+    Team Gurren: Tim Gurren
+    Gurren Brigade: Brigade Gurren
+    Team Dai-Gurren: Tim Dai-Gurren
+    Super Galaxy Dai-Gurren: Dai-Gurren Super Galaksi
+    Super Galaxy Gurren Lagann: Gurren Lagann Super Galaksi
+    Space Gunmen: Gunmen Luar Angkasa
+    Grapearl Squadron: Skuadron Grapearl
+    Human Eradication Forces: Pasukan Pemusnahan Manusia
+    Four Supreme Generals: Empat Jenderal Agung
+    Black Siblings: Kakak-Beradik Hitam
+    Giha Village: Desa Giha
+    Littner Village: Desa Littner
+    Kamina City: Kota Kamina
+    New Government: Pemerintahan Baru
+    Supreme Commander: Panglima Tertinggi
+    pig-mole: babi-tikus
+    Earth: Bumi
+    Next time on Gurren Lagann: Episode Berikutnya di Gurren Lagann
+    To Be Continued: Bersambung
+    Pierce the Heavens with Your Drill!: Tembus Langit dengan Bormu!
+    I Said I'm Gonna Pilot That Thing!!: Kubilang Aku Mau Naiki Benda Itu!!
+    I Said I'm Gonna: Kubilang Aku Mau
+    Pilot That Thing: Naiki Benda Itu
+    Who Do You Think You Are Having Two Faces!!: Memangnya Siapa Kau Punya Dua Wajah!!
+    Who Do You Think You Are: Memangnya Siapa Kau
+    Having Two Faces: Punya Dua Wajah
+    Having Lots of Faces Doesn't Make You Great!: Punya Banyak Wajah Tak Membuatmu Hebat!
+    Having Lots of Faces Doesn't Make You Great: Punya Banyak Wajah Tak Membuatmu Hebat
+    I Don't Get It Not One Bit!: Aku Tak Mengerti Sedikit Pun!
+    I Don't Get It Not One Bit: Aku Tak Mengerti Sedikit Pun
+    There Are Some Things I Just Have to See!!: Ada Hal yang Harus Kulihat!!
+    There are Some Things I Just Have to See!!: Ada Hal yang Harus Kulihat!!
+    There Are Some Things I Just Have to See: Ada Hal yang Harus Kulihat
+    You're Gonna Do It!!: Kau Pasti Melakukannya!!
+    Later, Buddy: Sampai Jumpa, Sobat
+    What Exactly Is A Human?: Apa Sebenarnya Manusia Itu?
+    What Exactly is a Human?: Apa Sebenarnya Manusia Itu?
+    Who Is This Bro?: Siapa Abang Ini?
+    Simon, Hands-Off: Simon, Lepaskan Tanganmu
+    Simon, Hands Off: Simon, Lepaskan Tanganmu
+    Yoko, Will You Do Me a Favor?: Yoko, Maukah Kau Membantuku?
+    Yoko, Will You Do: Yoko, Maukah Kau
+    Me a Favor?: Membantuku?
+    Eat Up, Everyone: Makanlah, Semuanya
+    Well Met, Everyone: Salam Kenal, Semuanya
+    I Will Head Towards Tomorrow: Aku Akan Menuju Hari Esok
+    I Will Head Towards: Aku Akan Menuju
+    Compilation Episode: Episode Kompilasi
+    You Don't Know Anything: Kau Tidak Tahu Apa-Apa
+    Tell Me the Secrets of This World: Beritahu Aku Rahasia Dunia Ini
+    Tell Me The Secrets of This World: Beritahu Aku Rahasia Dunia Ini
+    Tell Me the Secrets: Beritahu Aku Rahasia
+    We Will Survive, By Any Means Necessary: Kita Akan Bertahan dengan Segala Cara
+    How Far Will God Test Us?: Sejauh Mana Tuhan Menguji Kita?
+    You Are Someone Who Ought to Survive: Kau Orang yang Seharusnya Bertahan
+    This Is My Final Duty: Inilah Tugas Terakhirku
+    This is My Final Duty: Inilah Tugas Terakhirku
+    Let's Go, This is the Final Battle: Ayo, Ini Pertarungan Terakhir
+    I Will Never Forget This Minute, This Second: Takkan Kulupakan Menit dan Detik Ini
+    I Accept Your Last Wish: Kuterima Harapan Terakhirmu
+    Let's Go, Buddy: Ayo Pergi, Sobat
+    The Lights In the Sky Are Stars: Cahaya di Langit Adalah Bintang
+  do_not_translate:
+  - Simon
+  - Kamina
+  - Nia
+  - Yoko
+  - Rossiu
+  - Viral
+  - Lordgenome
+  - Kittan
+  - Gimmy
+  - Darry
+  - Kiyoh
+  - Kinon
+  - Kiyal
+  - Boota
+  - Thymilph
+  - Adiane
+  - Guame
+  - Cytomander
+  - Gunmen
+  - Beastman
+  - Beastmen
+  - Lagann
+  - Gurren
+  - Gurren Lagann
+  - Tengen Toppa Gurren Lagann
+  - Arc-Gurren
+  - Arc-Gurren Lagann
+  - Dai-Gurren
+  - Dai-Gunzan
+  - Dai-Ganzan
+  - Mugann
+  - Anti-Spiral
+  - Spiral Nemesis
+  - Core Drill
+  - Giga Core Drill
+  - Giga Drill
+  - Giga Drill Breaker
+  - Cathedral Terra
+  - Cathedral Lazengann
+  - Space King Kittan
+  - Enki
+  - Enkidu
+  - Enkidudu
+  - Lazengann
+  - Dayakkaiser
+  - Mo-Shogun
+  - Grapearl
+  - Teppelin

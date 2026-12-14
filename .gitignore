@@ -1,0 +1,18 @@
+# Media and metadata directories
+One Pace/
+One Pace-DL/
+archive/
+logs/
+work/
+output/
+opfor-metadata-barrys/
+fonts/
+reports/assets/
+
+# Python / uv artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.env

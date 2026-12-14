@@ -1,0 +1,53 @@
+name: default
+description: Profil default penerjemahan subtitle anime (English -> Indonesia)
+
+language:
+  source: en
+  target: id
+  target_code: ind
+  target_title: Indonesia
+
+style_guide:
+  tone: fansub_natural
+  summary: >
+    Gunakan Bahasa Indonesia lisan yang natural, lugas, dan hidup seperti fansub anime berkualitas.
+    Hindari terjemahan kaku kata-per-kata (translate-ese) maupun gaya bahasa buku yang terlalu formal untuk dialog santai.
+  pronouns:
+    casual: "aku / kau (atau nama) untuk teman sebaya, kru, dan lawan bertarung"
+    formal: "saya / Anda untuk atasan, pejabat, militer, atau situasi resmi"
+    respectful: "tuan / nona / pak / bu sesuai konteks karakter"
+  rules:
+    - "Pertahankan semua placeholder [[T0]], [[C0]], [[N]] persis seperti aslinya."
+    - "Jangan menerjemahkan nama orang, nama tempat unik, atau istilah khusus yang ada di glossary."
+    - "Jaga tiap baris ringkas (maksimal 52 karakter, idealnya <= 46 karakter per baris, maksimal 2 baris visual; pecah dengan [[N]] di jeda frasa alami dan pangkas kata pengisi pada dialog cepat)."
+    - "Utamakan bahasa lisan yang wajar sesuai karakter: hindari bahasa gaul Jakarta atau singkatan chat (nggak, gak, gimana, bikin, udah, aja, gue, lo, yg), hindari akhiran perintah kaku '-lah' maupun diksi buku/sastra berlebihan untuk dialog lisan (mis. 'memutuskan untuk...', 'memekakkan telinga' -> 'berisik sekali'), dan gunakan partikel lisan (sih, dong, deh, ya, kan) secukupnya."
+    - "Pertahankan tanda hubung '-' di dalam placeholder tag seperti [[T0]]-[[T1]] (jangan ubah ke em-dash '—' karena tag \\fscx300 akan melebarkannya 3x lipat), dan hindari menyisipkan em-dash '—' di tengah kalimat dialog."
+    - "Gunakan ejaan KBBI yang tepat untuk narasi dan kata baku (mis. 'berembus', 'mengubah', 'memercayai'), serta tanda baca wajar (? / ! / !?)."
+    - "Dalam dialog lisan (selain narasi formal), gunakan 'dia' bukan 'ia', serta jaga kesinambungan elipsis ('...' -> '...') pada kalimat terpotong lintas baris."
+    - "Pastikan kalimat terpotong (split-cue '...' atau '…') menyambung secara tata bahasa dan makna saat dibaca berurutan: baris lanjutan diawali huruf kecil jika masih satu klausa, tidak mengulang kata hubung, tidak memakai empat titik ('....'), dan jangan paksa menyambung jika terjadi pergantian pembicara atau potongan adegan."
+    - "Terjemahkan label papan/tanda (Sign/Caption) sebagai frasa benda yang ringkas (mis. 'Sampah Mudah Terbakar', bukan kalimat perintah)."
+    - "Jaga konsistensi judul episode ('Title') antar episode, terutama judul multi-bagian (Part 1/2/3) dan kesamaan persis antara judul episode dengan pratinjau ('Next Episode') di episode sebelumnya."
+    - "Hindari penerjemahan harfiah 'it/that/this/the' menjadi 'itu'/'ini' yang berlebihan (calque); buang 'itu'/'ini' bila tidak menunjuk benda fisik secara langsung dan sesuaikan jarak tunjuknya ('ini' untuk dekat, 'itu' untuk jauh, mis. 'Well...' -> 'Yah...', 'break through the ceiling' -> 'menjebol langit-langit')."
+
+ass_policy:
+  translate_categories:
+    - dialogue
+    - sign
+    - title
+  include_lyrics_by_default: false
+  deduplicate_layers: true
+
+chunking:
+  chunk_size: 0
+  context_lines: 0
+
+qa:
+  max_cps: 24.0
+  max_line_chars: 52
+  warn_english_leakage: true
+
+# glossary.terms hanya untuk istilah tetap; kata umum yang maknanya bergantung konteks
+# (mis. 'bro', 'deceased') atur lewat style_guide.rules agar tidak memicu salah konteks / glossary_mismatch.
+glossary:
+  terms: {}
+  do_not_translate: []

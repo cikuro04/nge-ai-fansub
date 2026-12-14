@@ -1,0 +1,540 @@
+name: one-pace
+extends: default
+description: Profil penerjemahan subtitle One Pace / One Piece (English -> Indonesia)
+style_guide:
+  tone: fansub_natural
+  summary: 'Terjemahan One Piece bergaya petualangan bajak laut yang hidup, ekspresif,
+    dan enak dibaca. Luffy berbicara santai, lugas, dan spontan layaknya anak/remaja
+    apa adanya (aku/kau). Karakter Angkatan Laut / bangsawan / tetua sopan menggunakan
+    bahasa lebih formal saat dinas atau memohon (saya/Anda). Bajak laut kasar/antagonis
+    terdengar tegas dan keras tanpa bahasa gaul Jakarta (hindari gue/lo).
+
+    '
+  rules:
+  - Gunakan 'aku' dan 'kau' dengan gaya tutur lisan spontan untuk dialog kasual antar
+    kru Topi Jerami, anak-anak, dan bajak laut (mis. 'bakal', 'mau', 'cuma'; hindari
+    bentuk tertulis kaku seperti 'minumlah' atau 'memutuskan menjadi...').
+  - Gunakan 'saya' dan 'Anda' untuk laporan resmi Angkatan Laut, Pemerintah Dunia,
+    permohonan hormat, atau tokoh sopan (mis. Brook, Robin ke orang asing).
+  - Narasi epik dan judul/sign menggunakan Bahasa Indonesia yang tegas, ringkas, dan
+    sesuai ejaan KBBI (mis. 'berembus').
+  - 'Untuk jurus pengguna Buah Iblis (mis. Gum-Gum, Chop-Chop), pakai prefix Jepang
+    ikonik (Gomu Gomu no, Bara Bara) dipadu nama jurus Bahasa Indonesia (mis. Gomu
+    Gomu no Roket, Gomu Gomu no Palu, Bara Bara: Meriam). Untuk jurus non-Buah Iblis
+    (mis. Aliran Tiga Pedang, Tebasan Iblis, Akrobat), terjemahkan ke Bahasa Indonesia
+    yang tegas dan ringkas.'
+  - Pertahankan istilah jurus khas serapan yang memang populer (mis. Diable Jambe,
+    Sables, Gear Second, Jet Pistol, Thunder Tempo, Room, Shambles).
+  - Jangan terjemahkan nama kru, pulau, kapal, atau istilah glossary yang ditandai
+    keep.
+  - Untuk lirik lagu (OP/ED), gunakan gaya bahasa puitis-musikal yang ringan, ritmis,
+    dan ekspresif; hindari kata prosa seperti 'sedang', 'serta', 'adalah', maupun
+    terjemahan kaku kata-per-kata.
+  - Untuk Angkatan Laut/militer, terjemahkan "Yes, sir!" / "No, sir!" / "..., sir"
+    menjadi "Siap, Pak!" / "Tidak, Pak!" / "..., Pak!" (atau "..., Kapten!"). JANGAN
+    gunakan "Tuan" untuk Angkatan Laut ("Tuan" hanya untuk bangsawan/sipil/pelayan).
+  - Terjemahkan makna idiomatik secara lisan dan alami, bukan kata-per-kata struktur
+    Inggris (mis. "old man" kepada pria tua = "pak tua"/"kakek", bukan "orang tua";
+    "of all people" = "sampai kau pun"/"masa kau sendiri", bukan "di antara semua
+    orang"; "wanted for X berries" = "buronan bernilai X Belly"/"harga kepalanya X
+    Belly", BUKAN "seharga"). Hindari bahasa gaul Jakarta ("nggak", "gak", "gimana",
+    "bikin", "udah", "aja", "tuk"), bentuk tak baku ("kekanakan" -> "kekanak-kanakan",
+    "hembusan" -> "embusan"), serta salah ketik awalan ("kubiar", "ku takkan").
+  - Jangan hilangkan keterangan waktu, tempat, sapaan, atau bentuk jamak dari teks
+    sumber (mis. "years ago" tetap "bertahun lalu", "Just Outside..." tetap "Tepat
+    di Luar...", "those idiots" tetap jamak "dua bodoh itu"/"para bodoh itu").
+  - Padatkan terjemahan agar panjang teks Indonesia umumnya <= panjang teks Inggris
+    (<= 40 karakter per baris visual, maksimal 2 baris visual) dan letakkan [[N]]
+    di jeda klausa secara seimbang tanpa spasi berlebih sebelum/sesudah [[N]].
+chunking:
+  chunk_size: 0
+  context_lines: 0
+lyrics_file: one-pace-lyrics.yaml
+monologues_file: one-pace-monologues.yaml
+ass_policy:
+  translate_categories:
+  - dialogue
+  - sign
+  - title
+  include_lyrics_by_default: true
+  deduplicate_layers: true
+  dialogue_margin_lr:
+    1920: 140
+    1440: 80
+glossary:
+  terms:
+    Straw Hat: Topi Jerami
+    Straw Hat Pirates: Bajak Laut Topi Jerami
+    Straw Hat Crew: Kru Topi Jerami
+    King of the Pirates: Raja Bajak Laut
+    Pirate King: Raja Bajak Laut
+    Pirate Hunter: Pemburu Bajak Laut
+    Cat Burglar: Kucing Pencuri
+    Black Leg: Kaki Hitam
+    Cotton Candy Lover: Pecinta Gulali
+    Devil Child: Anak Iblis
+    Cyborg: Cyborg
+    Soul King: Soul King
+    First Son of the Sea: Putra Pertama Lautan
+    World Government: Pemerintah Dunia
+    Navy: Angkatan Laut
+    Navy HQ: Markas Besar Angkatan Laut
+    Marine: Angkatan Laut
+    Marines: Angkatan Laut
+    Fleet Admiral: Laksamana Armada
+    Admiral: Laksamana
+    Vice Admiral: Wakil Laksamana
+    Rear Admiral: Laksamana Muda
+    Commodore: Komodor
+    Captain: Kapten
+    Seven Warlords of the Sea: Shichibukai
+    Seven Warlords: Shichibukai
+    Warlord: Shichibukai
+    Four Emperors: Yonko
+    Emperor of the Sea: Kaisar Lautan
+    Worst Generation: Generasi Terburuk
+    Supernovas: Supernova
+    Celestial Dragons: Naga Langit (Tenryuubito)
+    Tenryuubito: Tenryuubito
+    Revolutionary Army: Pasukan Revolusioner
+    Cipher Pol: Cipher Pol
+    bounty: nilai buruan
+    Bounty: Nilai Buruan
+    Belly: Belly
+    Berries: Belly
+    Devil Fruit: Buah Iblis
+    Devil Fruits: Buah Iblis
+    Logia: Logia
+    Paramecia: Paramecia
+    Zoan: Zoan
+    Haki: Haki
+    Observation Haki: Kenbunshoku Haki
+    Armament Haki: Busoshoku Haki
+    Conqueror's Haki: Haoshoku Haki
+    Sea Prism Stone: Batu Laut (Kairoseki)
+    Seastone: Batu Laut
+    Log Pose: Log Pose
+    Eternal Pose: Eternal Pose
+    Vivre Card: Vivre Card
+    Den Den Mushi: Den Den Mushi
+    Transponder Snail: Den Den Mushi
+    Poneglyph: Poneglyph
+    Road Poneglyph: Road Poneglyph
+    Void Century: Abad Kekosongan
+    Will of D.: Tekad D.
+    Ancient Kingdom: Kerajaan Kuno
+    Pluton: Pluton
+    Poseidon: Poseidon
+    Uranus: Uranus
+    Davy Back Fight: Davy Back Fight
+    Buster Call: Buster Call
+    Fish-Man: Manusia Ikan
+    Fish-Men: Manusia Ikan
+    Merfolk: Putri Duyung
+    Mink: Suku Mink
+    Giant: Raksasa
+    Skypiean: Penduduk Skypiea
+    Shandian: Suku Shandia
+    East Blue: East Blue
+    West Blue: West Blue
+    North Blue: North Blue
+    South Blue: South Blue
+    Grand Line: Grand Line
+    Red Line: Red Line
+    Calm Belt: Calm Belt
+    New World: Dunia Baru
+    Paradise: Paradise
+    Reverse Mountain: Reverse Mountain
+    Twin Capes: Tanjung Kembar
+    Sabaody Archipelago: Kepulauan Sabaody
+    Fish-Man Island: Pulau Manusia Ikan
+    Marie Geoise: Mary Geoise
+    Impel Down: Impel Down
+    Enies Lobby: Enies Lobby
+    Marineford: Marineford
+    Water Seven: Water Seven
+    Going Merry: Going Merry
+    Thousand Sunny: Thousand Sunny
+    Nakama: nakama
+    Gum-Gum: Gomu Gomu
+    Rubber Rubber: Gomu Gomu
+    Gum-Gum Fruit: Buah Gomu Gomu
+    Horm-Horm: Horu Horu no
+    Horm-Horm Fruit: Buah Horu Horu
+    Chop-Chop: Bara Bara
+    Chop-Chop Fruit: Buah Bara Bara
+    Smoke-Smoke: Moku Moku no
+    Smoke-Smoke Fruit: Buah Moku Moku
+    Flame-Flame: Mera Mera no
+    Flame-Flame Fruit: Buah Mera Mera
+    Sand-Sand: Suna Suna no
+    Sand-Sand Fruit: Buah Suna Suna
+    Rumble-Rumble: Goro Goro no
+    Rumble-Rumble Fruit: Buah Goro Goro
+    Ice-Ice: Hie Hie no
+    Ice-Ice Fruit: Buah Hie Hie
+    Dark-Dark: Yami Yami no
+    Dark-Dark Fruit: Buah Yami Yami
+    Tremor-Tremor: Gura Gura no
+    Tremor-Tremor Fruit: Buah Gura Gura
+    One-Sword Style: Aliran Satu Pedang
+    Two-Sword Style: Aliran Dua Pedang
+    Three-Sword Style: Aliran Tiga Pedang
+    Nine-Sword Style: Aliran Sembilan Pedang
+    Demon Slash: Tebasan Iblis
+    Tiger Hunt: Berburu Harimau
+    Lion's Song: Nyanyian Singa
+    Six Powers: Rokushiki
+    Shave: Soru
+    Moonwalk: Geppo
+    Iron Body: Tekkai
+    Paper Art: Kami-e
+    Tempest Kick: Rankyaku
+    Finger Pistol: Shigan
+    Chief: Bos
+    Red-Haired: Si Rambut Merah
+    Lord of the Coast: Penguasa Pesisir
+    Wealth, fame, power: Kekayaan, ketenaran, kekuasaan
+    Inherited will: Tekad yang diwariskan
+    Great Pirate Era: Zaman Keemasan Bajak Laut
+    Lady Alvida: Nona Alvida
+    Iron Club: Gada Besi
+    Iron Club Alvida: Alvida "Gada Besi"
+    Pirate Graveyard: Kuburan Bajak Laut
+    Gum-Gum Pistol: Gomu Gomu no Pistol
+    Gum-Gum Rocket: Gomu Gomu no Roket
+    Gum-Gum Whip: Gomu Gomu no Cambuk
+    bounty hunter: pemburu hadiah
+    bounty-hunting: memburu buronan
+    Marine Branch: Cabang Angkatan Laut
+    Marine code: Kode Angkatan Laut
+    Captain Morgan: Kapten Morgan
+    Master Helmeppo: Tuan Muda Helmeppo
+    Axe-Hand Morgan: Morgan Tangan Kapak
+    Captain Axe-Hand Morgan: Kapten Morgan Tangan Kapak
+    Captain Buggy: Kapten Buggy
+    Buggy the Clown: Buggy si Badut
+    Special Buggy Ball: Bola Buggy Spesial
+    Buggy Balls: Bola Buggy
+    Buggy Ball: Bola Buggy
+    Pirate Hunter Zoro: Pemburu Bajak Laut Zoro
+    Buggy Pirates: Bajak Laut Buggy
+    Beast Tamer: Pengendali Binatang
+    Mohji the Beast Tamer: Mohji si Pengendali Binatang
+    First Mate: Wakil Kapten
+    Cabaji the Acrobat: Cabaji si Akrobat
+    First Officer: Kepala Staf
+    Mayor Boodle: Wali Kota Boodle
+    Harbor Village Mayor: Wali Kota Desa Pelabuhan
+    Gum-Gum Hammer: Gomu Gomu no Palu
+    Gum-Gum Balloon: Gomu Gomu no Balon
+    Gum-Gum Sickle: Gomu Gomu no Sabit
+    Gum-Gum Bazooka: Gomu Gomu no Basoka
+    Chop-Chop Cannon: 'Bara Bara: Meriam'
+    Ground-Hugging Chop-Chop Cannon: Meriam Bara Bara Merayap
+    Chop-Chop Slicecracker: 'Bara Bara: Cakram Pisau'
+    Chop-Chop Quick Escape: 'Bara Bara: Menghindar Darurat'
+    Chop-Chop Festival: 'Bara Bara: Festival'
+    'Acrobatics: Dire Fire': 'Akrobat: Semburan Api'
+    'Acrobatics: Steamy Hot Spring Murder Mystery': 'Akrobat: Kasus Pemandian Air
+      Panas'
+    'Acrobatics: 100 Whirling Kamikaze Dervishes': 'Akrobat: Seratus Gasing Kamikaze'
+    'Acrobatics: Midsummer Fireworks': 'Akrobat: Kembang Api Musim Panas'
+    Sting of the Unicycle: Tusukan Sepeda Roda Satu
+    Captain Usopp: Kapten Usopp
+    The Usopp Pirates: Bajak Laut Usopp
+    Usopp Pirates: Bajak Laut Usopp
+    Miss Kaya: Nona Kaya
+    Captain Kuro: Kapten Kuro
+    Kuro of a Thousand Plans: Kuro si Seribu Rencana
+    Thousand Plans: Seribu Rencana
+    Black Cat Pirates: Bajak Laut Black Cat
+    Meowban Brothers: Meowban Bersaudara
+    '"One-Two" Jango': Jango "Satu-Dua"
+    Captain Jango: Kapten Jango
+    one, two, Jango: satu, dua, Jango
+    Acting Captain: Kapten Sementara
+    Ship Guard: Penjaga Kapal
+    Mansion Butler: Kepala Pelayan
+    Mansion Owner: Pemilik Kediaman
+    Village Mansion: Kediaman Desa
+    Village Diner: Kedai Desa
+    Hypnotist: Ahli Hipnosis
+    Gum-Gum Gatling: Gomu Gomu no Gatling
+    Gum-Gum Spear: Gomu Gomu no Tombak
+    Gum-Gum Bell: Gomu Gomu no Lonceng
+    Lethal Lead Star: Peluru Timah Maut
+    Lead Star: Peluru Timah
+    Lethal Exploding Star: Peluru Ledak Maut
+    Flour Star: Peluru Tepung
+    Caltrop Hell: Neraka Ranjau Paku
+    Pepper Attack: Serangan Pepper
+    The Pussyfoot Maneuver: Langkah Senyap
+    Pussyfoot Maneuver: Langkah Senyap
+    Whole Nine Yarns: Shakushi
+    Pussy Willow March: Barisan Kucing Liar
+    Cat Astrophe: Bencana Kucing
+    Tiger Trap: Berburu Harimau
+    Marine Headquarters: Markas Besar Angkatan Laut
+    Lieutenant Fullbody: Letnan Fullbody
+    Ironfist: Tinju Besi
+    Pirate Commodore Don Krieg: Komodor Bajak Laut Don Krieg
+    Pirate Commodore: Komodor Bajak Laut
+    Second Unit Commander: Komandan Unit Dua
+    Pirate Combatant: Petarung Bajak Laut
+    Bounty Hunter Duo: Duo Pemburu Hadiah
+    Sea Restaurant Baratie: Restoran Laut Baratie
+    Sea Restaurant: Restoran Laut
+    Head Chef Zeff: Kepala Koki Zeff
+    Head Chef: Kepala Koki
+    Chef Zeff: Koki Zeff
+    Sous-Chef: Wakil Koki
+    Boss Man: Bos
+    Cabin Boy: Pesuruh
+    Cook's Apprentice: Koki Magang
+    Mackerel Head I: Kepala Tenggiri I
+    Red Leg Zeff: Zeff si Kaki Merah
+    Red Leg: Kaki Merah
+    Cook Pirates: Bajak Laut Cook
+    Krieg Pirates: Bajak Laut Krieg
+    Foul Play Krieg: Krieg si Curang
+    Pearl "the Invincible": Pearl "si Tak Terkalahkan"
+    Fire Pearl: Pearl si Api
+    Hawk Eye Mihawk: Mihawk "Mata Elang"
+    Hawk Eye: Mata Elang
+    Greatest Swordsman in the World: Pendekar Pedang Terhebat di Dunia
+    Fishman: Manusia Ikan
+    Fishman Island: Pulau Manusia Ikan
+    Big Bro: Abang
+    Big Sis: Kak
+    Oni Giri: Tebasan Iblis
+    Three-Sword Style Secret Technique: Teknik Rahasia Aliran Tiga Pedang
+    Three Thousand Worlds: Tiga Ribu Dunia
+    Giant Scythe: Sabit Raksasa
+    Battle Axe: Kapak Perang
+    Giant Hammer: Palu Raksasa
+    Tainted Meatball: Bakso Busuk
+    Pearl Present: Hadiah Pearl
+    Kenzanspike Mantle: Jubah Duri Kenzan
+    Stalwart War Spear: Tombak Perang Tangguh
+    Captain Richie: Kapten Richie
+    Richie Pirates: Bajak Laut Richie
+    Cocoyashi Village: Desa Cocoyashi
+    Gosa Town: Kota Gosa
+    Arlong Pirates: Bajak Laut Arlong
+    Arlong Empire: Kekaisaran Arlong
+    Fishman Pirates: Bajak Laut Manusia Ikan
+    Captain Arlong: Kapten Arlong
+    '"Sawtooth" Arlong': Arlong "si Gergaji"
+    Saw Shark Fishman: Manusia Ikan Hiu Gergaji
+    Octopus Fishman: Manusia Ikan Gurita
+    Kisser Fishman: Manusia Ikan Kisser
+    Ray Fishman: Manusia Ikan Pari
+    Momoo the Sea Cow: Momoo si Sapi Laut
+    Heavy Combat Beast: Monster Tempur Raksasa
+    Captain Nezumi: Kapten Nezumi
+    Commodore Pudding Pudding: Komodor Pudding Pudding
+    16th Marine Branch: Cabang ke-16 Angkatan Laut
+    16th Branch, Marines: Cabang ke-16 Angkatan Laut
+    77th Marine Branch: Cabang ke-77 Angkatan Laut
+    Mr. Gen: Pak Gen
+    Fishman Karate: Karate Manusia Ikan
+    Six-Sword Style: Aliran Enam Pedang
+    Six-Sword Style Secret Technique: Jurus Rahasia Enam Pedang
+    Gum-Gum Pinwheel: Gomu Gomu no Kincir
+    Gum-Gum Shield: Gomu Gomu no Perisai
+    Gum-Gum Net: Gomu Gomu no Jaring
+    Gum-Gum Battle Axe: Gomu Gomu no Kapak Perang
+    Floating Wolfblade: Pedang Serigala Melayang
+    Dragon Twister: Puting Beliung Naga
+    Usopp Hammer: Palu Usopp
+    Usopp's Rubber Band of Doom: Karet Gelang Maut Usopp
+    Rubber Band of Doom: Karet Gelang Maut
+    Exploding Star: Peluru Ledak
+    Lethal Egg Star: Peluru Telur Maut
+    Egg Star: Peluru Telur
+    Smoke Star: Peluru Asap
+    Lethal Fire Star: Peluru Api Maut
+    ketchup star: Peluru Saus Tomat
+    Octohachi Black: Tinta Hitam Octohachi
+    Octohachi Black on the Rocks: Tinta Hitam Octohachi di Atas Batu
+    Octo Triple Razor Sharp Blade Grab: Jepitan 3 Bilah Gurita
+    Tentacle Whirligig: Putaran Tentakel
+    Octopus Pot Stance: Kuda-Kuda Gentong Gurita
+    New Year's Open Body Slam: Bantingan Tubuh Pembuka Tahun Baru
+    Waltz of the Six Swords: Dansa Enam Pedang
+    Takoyaki Punch: Tinju Takoyaki
+    Forearm Sledge: Hantaman Lengan Bawah
+    Devil Ray Grappler: Cengkeraman Pari Iblis
+    Blistering Bowel Buster: Penghancur Perut Membara
+    Flaming Axe Kick: Tendangan Kapak Membara
+    Back Foot Jawbreaker: Pemecah Rahang Tumit
+    Upper Deck Palm Bomb: Bom Telapak Dek Atas
+    Pulverizing Pressure Plunge: Terjunan Tekanan Penghancur
+    'Ultimate Fist: Thousand Tiles': 'Tinju Pamungkas: Seribu Genting'
+    Water Gun: Tembakan Air
+    Water Cannon: Meriam Air
+    Water Machine Gun: Senapan Mesin Air
+    Tooth and Gum: Gigi dan Gusi
+    Shark Gone Darts: Serudukan Anak Panah Hiu
+    Shark Saw: Gergaji Hiu (Kiribachi)
+    Shark Tooth Drill: Bor Gigi Hiu
+    Captain Smoker: Kapten Smoker
+    White Hound: Anjing Pemburu Putih
+    Old Man Smoky: Pak Tua Smoky
+    Sergeant Major Tashigi: Sersan Mayor Tashigi
+    Lieutenant Commander Brannew: Letnan Komandan Brannew
+    Daddy the Father: Daddy si Ayah
+    Ensign Masterson: Pembantu Letnan Masterson
+    Gally the Crescent: Gally si Bulan Sabit
+    Red Hair Pirates: Bajak Laut Rambut Merah
+    Love-Love Pirates: Bajak Laut Cinta-Cinta
+    Town of the Beginning and the End: Kota Awal dan Akhir
+    Windmill Village: Desa Foosha
+    Marine Branch Office: Kantor Cabang Angkatan Laut
+    supreme grade sword: pedang tingkat tertinggi
+    great grade sword: pedang tingkat tinggi
+    fine grade sword: pedang berkualitas
+    named blade: pedang ternama
+    Smooth-Smooth Fruit: Buah Sube Sube
+    Smooth-Smooth Tracks: 'Sube Sube: Trek Licin'
+    Zero Friction: Nol Gesekan
+    White Out: Kurungan Asap Putih
+    White Blow: Tinju Asap Putih
+    Billower Bike: Motor Asap Billower
+    Lethal Fresh Egg Star: Peluru Telur Segar Maut
+    tabasco star: Peluru Tabasco
+    Villa: Vira
+    Main Street: Jalan Utama
+    West Harbor: Pelabuhan Barat
+    Weapons Shop Owner: Pemilik Toko Senjata
+    Ensign: Pembantu Letnan
+    Pirate Fleet Commodore: Komodor Armada Bajak Laut
+    Smooth-Smooth: Sube Sube
+    Chop-Chop Buggy: Bara Bara Buggy
+    Killer Giant: Raksasa Pembunuh
+    Gowns Brothers: Gowns Bersaudara
+    Two-Pistol Pete: Pete Dua Pistol
+    Police-Killer Riley Brothers: Riley Bersaudara Pembunuh Polisi
+    Long Nose: Hidung Panjang
+  do_not_translate:
+  - One Piece
+  - One Pace
+  - Grand Line
+  - Red Line
+  - Calm Belt
+  - East Blue
+  - West Blue
+  - North Blue
+  - South Blue
+  - Haki
+  - Log Pose
+  - Eternal Pose
+  - Vivre Card
+  - Den Den Mushi
+  - Poneglyph
+  - Belly
+  - Sake
+  - Gomu Gomu
+  - Bara Bara
+  - Diable Jambe
+  - Sables
+  - Gear Second
+  - Gear Third
+  - Gear Fourth
+  - Going Merry
+  - Thousand Sunny
+  - Impel Down
+  - Enies Lobby
+  - Marineford
+  - Shanks
+  - Luffy
+  - Monkey D. Luffy
+  - Makino
+  - Gold Roger
+  - Koby
+  - Alvida
+  - Zoro
+  - Roronoa Zoro
+  - Morgan
+  - Helmeppo
+  - Kuina
+  - Rika
+  - Nami
+  - Buggy
+  - Chouchou
+  - Richie
+  - Mohji
+  - Cabaji
+  - Boodle
+  - Usopp
+  - Yasopp
+  - Kaya
+  - Klahadore
+  - Kuro
+  - Jango
+  - Carrot
+  - Pepper
+  - Onion
+  - Sham
+  - Buchi
+  - Merry
+  - Gaimon
+  - Sanji
+  - Zeff
+  - Patty
+  - Carne
+  - Fullbody
+  - Johnny
+  - Yosaku
+  - Don Krieg
+  - Krieg
+  - Gin
+  - Pearl
+  - Dracule Mihawk
+  - Mihawk
+  - Arlong
+  - Bell-mère
+  - Baratie
+  - All Blue
+  - Jolly Roger
+  - MH5
+  - The Orbit
+  - Arlong Park
+  - Cocoyashi
+  - Gosa
+  - Nojiko
+  - Genzo
+  - Chabo
+  - Hatchan
+  - Hachi
+  - Kuroobi
+  - Chew
+  - Momoo
+  - Jinbe
+  - Collier
+  - Épaule
+  - Côtelette
+  - Selle
+  - Poitrine
+  - Gigot
+  - Mouton Shot
+  - Smoker
+  - Tashigi
+  - Brannew
+  - Ipponmatsu
+  - Daddy Masterson
+  - Carol
+  - Loguetown
+  - Wado Ichimonji
+  - Shigure
+  - Yubashiri
+  - Kitetsu
+  - Kitetsu I
+  - Kitetsu II
+  - Kitetsu III
+  - Dragon
+  - Roger
+  - Eric Down
+  - Silver Silver
+  - Poinderine
