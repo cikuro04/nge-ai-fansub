@@ -35,11 +35,11 @@ Sistem penerjemahan subtitle anime **English → Indonesia** (`.mkv`, `.ass`, `.
    ```
 
 3. **Terjemahkan, QA, & Pasang Sidecar (Per Episode Berurutan)**
-   - Via runner `agx` (direkomendasikan, jeda anti-burst 15 detik + auto-repair QA):
+   - Via runner `agx` (direkomendasikan — default memakai `model="hydrogen"` / Gemini 4 Hydrogen, `effort="medium"`, jeda anti-burst 15 detik, + auto-repair QA):
      ```bash
      uv run python scripts/agx_pipeline.py --profile <profil>
      ```
-   - Atau via CLI backend / manual:
+   - Atau via CLI backend / manual (`--backend auto` mendeteksi CLI lokal yang tersedia):
      ```bash
      PYTHONPATH=src uv run python -m subtranslate translate "work/<profil>/<episode>" --backend auto
      PYTHONPATH=src uv run python -m subtranslate build "work/<profil>/<episode>" --strict
