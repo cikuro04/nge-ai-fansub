@@ -6,6 +6,7 @@ Sistem penerjemahan subtitle anime **English → Indonesia** (`.mkv`, `.ass`, `.
 
 - Python `>= 3.11` & `uv` (`uv sync`)
 - `ffmpeg` & `ffprobe` (ekstraksi subtitle & render preview)
+- Opsional (direkomendasikan): `agx` CLI (terlogin) untuk runner `scripts/agx_pipeline.py`
 - Opsional: `mkvtoolnix` (`mkvmerge` / `mkvextract`) untuk validasi font MKV dan `--mode mux`
 - Opsional: `TMDB_API_KEY` / `TMDB_ACCESS_TOKEN` di `.env` untuk `subtranslate rename`
 
