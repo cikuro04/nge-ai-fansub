@@ -238,7 +238,7 @@ def build_prompt(chunk: dict, batch_items: list[dict]) -> str:
         for it in batch_items
     ]
     return (
-        "Terjemahkan subtitle anime berikut dari English ke Bahasa Indonesia.\n\n"
+        "Terjemahkan subtitle berikut dari English ke Bahasa Indonesia.\n\n"
         f"RINGKASAN GAYA:\n{sg.get('summary', '').strip()}\n\n"
         f"ATURAN WAJIB:\n{rules_text}\n\n"
         f"GLOSSARY WAJIB (terms): {json.dumps(gm.get('terms', {}), ensure_ascii=False)}\n"

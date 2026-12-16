@@ -79,7 +79,7 @@ def build_chunk_prompt(chunk_data: dict[str, Any]) -> str:
     domain_intro = (
         "You are a senior Indonesian anime fansub translator specializing in One Piece (English to Indonesian).\n"
         if is_one_pace
-        else f"You are a senior Indonesian anime fansub translator (profile: {prompt_payload.get('profile', 'default')}, English to Indonesian).\n"
+        else f"You are a senior Indonesian fansub translator (profile: {prompt_payload.get('profile', 'default')}, English to Indonesian).\n"
     )
     register_rules = (
         "   - Marines reporting to HQ/superiors or addressing civilians respectfully: use 'saya'/'Anda', and translate "
@@ -552,7 +552,7 @@ def build_repair_prompt(
         "items_to_fix": failing_items,
     }
     return (
-        "You are fixing Indonesian anime subtitle lines that failed strict QA.\n"
+        "You are fixing Indonesian subtitle lines that failed strict QA.\n"
         "Rewrite ONLY the items listed in `items_to_fix` so EVERY `qa_issues` entry is resolved.\n"
         "CRITICAL RULES:\n"
         "1. Preserve ALL placeholders like [[T0]], [[C0]], [[H0]], and [[N]] EXACTLY.\n"
@@ -603,7 +603,7 @@ def build_polish_prompt(
         "- Fix English calques and stiff literal idioms (e.g. 'my good man', 'X fella', 'just guessing from...', 'says the same thing') into natural spoken Indonesian.\n"
     )
     return (
-        "You are a senior Indonesian anime fansub editor reviewing `draft_translation` lines.\n"
+        "You are a senior Indonesian fansub editor reviewing `draft_translation` lines.\n"
         "Improve ONLY lines that sound stiff, literal/English-calque, wordy, slangy, fragmented across cues, or have wrong register:\n"
         + domain_polish
         + "- Replace Jakarta slang/shortcuts ('nggak', 'gak', 'gimana', 'bikin', 'udah', 'aja', 'tuk') and non-KBBI ('kekanakan', 'hembusan', 'nafas') with natural standard fansub Indonesian.\n"
@@ -846,7 +846,7 @@ def build_qa_review_prompt(
         ])
     glossary = chunk_data.get("glossary_matches") or {}
     return (
-        "You are a senior Indonesian anime fansub QA reviewer.\n"
+        "You are a senior Indonesian fansub QA reviewer.\n"
         "Inspect [id, style, speaker, source, translation] and flag ONLY lines with real semantic/contextual issues:\n"
         "1. Wrong context or literal English calque (e.g. 'our bro' -> 'Bang kami' instead of 'rekan kami').\n"
         "2. Sign/Caption object labels phrased as imperative verbs instead of concise noun phrases (e.g. 'Angkut Sampah...' -> 'Sampah Mudah Terbakar').\n"
