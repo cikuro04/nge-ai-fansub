@@ -8,14 +8,33 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
+import urllib.parse
 from pathlib import Path
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+from subtranslate.runner import (
+    _load_job_qa_context,
+    _normalize_translation_spacing,
+    _safe_merge_polished,
+    build_qa_review_prompt,
+)
 
 TAG_RE = re.compile(r"\[\[(?:T|C)\d+\]\]")
 PREFIX_TAGS_RE = re.compile(r"^((?:\[\[(?:T|C)\d+\]\])+)(.*)$", re.S)
 WARN_ID_RE = re.compile(r"(?:at id=|id=)(\d+)")
 DUR_RE = re.compile(r"\((\d+(?:\.\d+)?)s\)")
+MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(https?://[^\s)]+\)")
+GOOGLE_SEARCH_WRAP_RE = re.compile(r"\(https?://(?:www\.)?google\.com/search\?q=([^)\s]+)\)")
+
+
+def sanitize_agx_text(text: str) -> str:
+    """Strip accidental Gemini Web markdown/Google-search auto-links."""
+    s = MD_LINK_RE.sub(r"\1", text)
+    s = GOOGLE_SEARCH_WRAP_RE.sub(lambda m: f"({urllib.parse.unquote_plus(m.group(1))})", s)
+    return s
 
 
 def load_lyrics_map(profile: str) -> dict[str, str]:
@@ -73,6 +92,119 @@ def extract_json_array(raw_text: str) -> list:
     return arr
 
 
+def extract_json_obj(raw_text: str) -> dict:
+    s = raw_text.strip()
+    if s.startswith("{"):
+        try:
+            obj = json.loads(s)
+            if "issues" in obj:
+                return obj
+            for key in ("display_text", "text", "response", "content", "output"):
+                if isinstance(obj.get(key), str) and obj[key].strip():
+                    s = obj[key].strip()
+                    break
+        except json.JSONDecodeError:
+            pass
+    s = re.sub(r"^```(?:json)?\s*", "", s, flags=re.M)
+    s = re.sub(r"\s*```\s*$", "", s, flags=re.M)
+    idx = s.find("{")
+    if idx == -1:
+        raise ValueError(f"No '{{' found in agx output: {s[:300]}")
+    obj, _ = json.JSONDecoder().raw_decode(s, idx)
+    if not isinstance(obj, dict):
+        raise ValueError(f"Expected JSON object, got {type(obj).__name__}")
+    return obj
+
+
+def call_agx_obj(prompt: str, model: str = "hydrogen", effort: str = "medium", timeout: int = 360) -> dict:
+    cmd = [
+        "agx", "chat",
+        "-m", model,
+        "-e", effort,
+        "--output-format", "json",
+        "--no-stream",
+        "--timeout", str(timeout),
+        "-",
+    ]
+    for attempt in range(1, 4):
+        res = subprocess.run(cmd, input=prompt, text=True, capture_output=True, timeout=timeout + 30)
+        if res.returncode == 0:
+            return extract_json_obj(res.stdout)
+        err = f"{res.stderr[:300]} | {res.stdout[:200]}"
+        if attempt < 3:
+            wait = 45 * attempt
+            print(f"  [WARN] agx qa-review attempt {attempt} failed ({err}), backing off {wait}s...", flush=True)
+            time.sleep(wait)
+            continue
+        raise RuntimeError(f"agx qa-review failed ({res.returncode}): {err}")
+    raise RuntimeError("agx qa-review failed unexpectedly")
+
+
+def run_qa_review(
+    job_dir: str,
+    *,
+    model: str,
+    effort: str,
+    sleep_sec: int,
+) -> bool:
+    """Run semantic QA review via agx and safely merge suggestions. Returns True if translations changed."""
+    jpath = Path(job_dir)
+    chunk_path = jpath / "chunks" / "chunk_001.json"
+    out_path = jpath / "translated" / "chunk_001.json"
+    chunk = json.loads(chunk_path.read_text(encoding="utf-8"))
+    tr_data = json.loads(out_path.read_text(encoding="utf-8"))
+    tr_map = {int(t["id"]): str(t["translated_text"]) for t in tr_data.get("translations", [])}
+    qa_ctx = _load_job_qa_context(jpath)
+
+    prompt = build_qa_review_prompt(chunk, tr_map) + "\nNEVER insert URLs or markdown links."
+    result = call_agx_obj(prompt, model=model, effort=effort)
+    raw_issues = result.get("issues", [])
+    if not isinstance(raw_issues, list):
+        raw_issues = []
+
+    findings = []
+    suggestions: dict[int, str] = {}
+    for iss in raw_issues:
+        if not isinstance(iss, dict) or "id" not in iss:
+            continue
+        iid = int(iss["id"])
+        sug = _normalize_translation_spacing(sanitize_agx_text(str(iss.get("suggestion", ""))))
+        findings.append({
+            "chunk_index": 1,
+            "id": iid,
+            "reason": str(iss.get("reason", "")),
+            "current": tr_map.get(iid, ""),
+            "suggestion": sug,
+            "backend": f"agx:{model}:{effort}",
+        })
+        if sug and iid in tr_map and sug != tr_map[iid]:
+            suggestions[iid] = sug
+
+    applied = 0
+    if suggestions:
+        before = dict(tr_map)
+        _safe_merge_polished(chunk, tr_map, suggestions, qa_ctx)
+        applied = sum(1 for k, v in tr_map.items() if before.get(k) != v)
+        if applied:
+            ordered = [
+                {"id": int(it["id"]), "translated_text": tr_map[int(it["id"])]}
+                for it in chunk.get("items", [])
+                if int(it["id"]) in tr_map
+            ]
+            out_path.write_text(
+                json.dumps({"chunk_index": 1, "translations": ordered}, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+
+    (jpath / "qa_review.json").write_text(
+        json.dumps({"issue_count": len(findings), "applied_count": applied, "issues": findings}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"  [QA-REVIEW] {jpath.name}: issues={len(findings)}, applied={applied}", flush=True)
+    time.sleep(sleep_sec)
+    return applied > 0
+
+
 def call_agx(prompt: str, model: str = "hydrogen", effort: str = "medium", timeout: int = 300) -> list:
     cmd = [
         "agx", "chat",
@@ -113,6 +245,7 @@ def build_prompt(chunk: dict, batch_items: list[dict]) -> str:
         f"ISTILAH TETAP (jangan diterjemahkan): {json.dumps(gm.get('do_not_translate', []), ensure_ascii=False)}\n\n"
         "INPUT FORMAT: [[id, style, speaker, masked_text], ...]\n"
         f"ITEMS:\n{json.dumps(compact_items, ensure_ascii=False)}\n\n"
+        "CATATAN: Jangan pernah menyisipkan URL atau tautan markdown (seperti google.com/search).\n"
         "KELUARAN: Kembalikan HANYA valid JSON array [[id, \"terjemahan\"], ...] tanpa teks penjelasan apa pun, dengan jumlah dan urutan id persis sama."
     )
 
@@ -135,10 +268,10 @@ def build_repair_prompt(chunk: dict, repair_items: list[tuple[dict, str, str]]) 
     return (
         "Perbaiki HANYA baris subtitle Indonesia berikut agar lolos QA ketat (build --strict).\n"
         "ATURAN:\n"
-        "- Untuk high_cps / line_too_long / too_many_visual_lines: padatkan jadi bahasa lisan ringkas di bawah batas karakter, pertahankan inti makna.\n"
+        "- Untuk high_cps / line_too_long / too_many_visual_lines: padatkan jadi bahasa lisan ringkas di bawah batas karakter (tiap baris <= 52 karakter, pecah memakai [[N]] di jeda frasa alami bila perlu), pertahankan inti makna.\n"
         "- Untuk mid_sentence_em_dash: ganti '—' di tengah kalimat dengan koma ',' atau '...'.\n"
         "- Untuk glossary_mismatch: ikuti persis istilah glossary wajib.\n"
-        "- Pertahankan semua placeholder [[T0]], [[C0]], [[N]] persis sama.\n"
+        "- Pertahankan semua placeholder [[T0]], [[C0]], [[N]] persis sama dan JANGAN sisipkan URL/tautan.\n"
         f"GLOSSARY: {json.dumps(gm.get('terms', {}), ensure_ascii=False)}\n"
         f"ITEMS:\n{json.dumps(payload, ensure_ascii=False)}\n\n"
         "KELUARAN: Kembalikan HANYA valid JSON array [[id, \"terjemahan_perbaikan\"], ...] untuk semua id di atas."
@@ -183,6 +316,7 @@ def process_job(
     model: str,
     effort: str,
     deploy: bool,
+    qa_review: bool = False,
 ) -> None:
     name = os.path.basename(job_dir)
     manifest = json.loads(Path(job_dir, "manifest.json").read_text(encoding="utf-8"))
@@ -238,7 +372,7 @@ def process_job(
             batch_ids = [it["id"] for it in batch]
             for pair in call_agx(build_prompt(chunk, batch), model=model, effort=effort):
                 if isinstance(pair, list) and len(pair) >= 2:
-                    translations[int(pair[0])] = str(pair[1])
+                    translations[int(pair[0])] = sanitize_agx_text(str(pair[1]))
 
             missing = [it for it in batch if it["id"] not in translations]
             if missing:
@@ -246,7 +380,7 @@ def process_job(
                 time.sleep(sleep_sec)
                 for pair in call_agx(build_prompt(chunk, missing), model=model, effort=effort):
                     if isinstance(pair, list) and len(pair) >= 2:
-                        translations[int(pair[0])] = str(pair[1])
+                        translations[int(pair[0])] = sanitize_agx_text(str(pair[1]))
 
             still_missing = [i for i in batch_ids if i not in translations]
             if still_missing:
@@ -289,10 +423,18 @@ def process_job(
         print(f"  [QA REPAIR r{r_round}] fixing {len(repair_list)} warnings via agx...", flush=True)
         for pair in call_agx(build_repair_prompt(chunk, repair_list), model=model, effort=effort):
             if isinstance(pair, list) and len(pair) >= 2:
-                translations[int(pair[0])] = str(pair[1])
+                translations[int(pair[0])] = sanitize_agx_text(str(pair[1]))
         ordered = [{"id": i, "translated_text": translations[i]} for i in expected_ids]
         Path(out_path).write_text(json.dumps({"chunk_index": 1, "translations": ordered}, ensure_ascii=False, indent=2), encoding="utf-8")
         time.sleep(sleep_sec)
+
+    if qa_review:
+        changed = run_qa_review(job_dir, model=model, effort=effort, sleep_sec=sleep_sec)
+        if changed:
+            ok, build_out = run_build_strict(job_dir)
+            if not ok:
+                warn_lines = [ln.strip() for ln in build_out.splitlines() if "[WARNING]" in ln or "[ERROR]" in ln]
+                raise RuntimeError(f"QA failed after qa-review for {name}:\n" + "\n".join(warn_lines[:15]))
 
     if deploy:
         deploy_sidecar(job_dir)
@@ -308,6 +450,7 @@ def main() -> None:
     ap.add_argument("--model", default="hydrogen", help="agx model (default: hydrogen).")
     ap.add_argument("--effort", default="medium", help="agx effort (default: medium).")
     ap.add_argument("--no-deploy", action="store_true", help="Skip deploying sidecar .id.ass after build --strict.")
+    ap.add_argument("--qa-review", action="store_true", help="Run semantic qa-review via agx after build --strict.")
     args = ap.parse_args()
 
     pattern = args.glob or f"work/{args.profile}/*"
@@ -324,6 +467,7 @@ def main() -> None:
             model=args.model,
             effort=args.effort,
             deploy=not args.no_deploy,
+            qa_review=args.qa_review,
         )
 
 

@@ -1,0 +1,115 @@
+name: 0.5-no-otoko
+extends: default
+description: Profil penerjemahan subtitle dorama 0.5 no Otoko (Season 1, English -> Indonesia)
+style_guide:
+  tone: fansub_natural
+  summary: >
+    Terjemahan dorama komedi keluarga Jepang 0.5 no Otoko (The 0.5 Man) bergaya
+    natural, hangat, dan membumi. Masaharu (40 tahun, mantan hikikomori yang
+    tinggal di rumah 2,5 generasi adik perempuannya) berbicara santai, canggung,
+    agak apatis tapi penuh pengamatan jenaka; Saori (adiknya) berbicara lugas dan
+    ekspresif sebagai ibu pekerja; Kenta (suami Saori) sopan dan agak canggung;
+    Ema (putri remaja) berbicara gaya remaja apa adanya; Ren (putra kecil) polos
+    dan ceria; orang tua (Osamu & Keiko) hangat dan kekeluargaan; rekan mabar
+    online (Mochimochi, Besan, Tamamushi, QTaro, Salt) memakai register gamer kasual.
+  pronouns:
+    casual: "aku / kau (atau nama) untuk sesama anggota keluarga sebaya, teman mabar, dan dialog batin"
+    formal: "saya / Anda untuk urusan kantor, dokter, guru, atau orang asing/kenalan baru yang lebih tua"
+    respectful: "Kak / Mama / Papa / Ibu / Ayah / Nenek / Kakek / Om / Pak / Bu sesuai hubungan keluarga dan konteks"
+  rules:
+    - "Pertahankan semua placeholder [[T0]], [[C0]], [[N]] persis seperti aslinya."
+    - "Jaga tiap baris ringkas (maksimal 52 karakter, idealnya <= 46 karakter per baris, maksimal 2 baris visual)."
+    - "Utamakan bahasa Indonesia lisan yang wajar dan membumi: hindari bahasa gaul Jakarta (nggak, gak, gimana, bikin, udah, aja, gue, lo, yg) dan hindari bentuk kaku tertulis (-lah, memutuskan untuk...)."
+    - "Sapaan Onii-chan (Saori ke Masaharu) -> 'Kakak' atau 'Kak Masaharu'; honorifik Jepang (-san, -chan, -kun) dilepas atau disesuaikan konteks (Pak/Bu/Dik/Kak/nama saja)."
+    - "Panggilan keluarga: Ren & Ema memanggil Saori/Kenta 'Mama'/'Papa' serta Osamu/Keiko 'Kakek'/'Nenek'; Saori memanggil orang tuanya 'Ibu'/'Ayah'; Ren memanggil Masaharu 'Om' (atau 'Om Masaharu')."
+    - "Untuk komentar penonton livestream, chat LINE, dan pesan game online, gunakan gaya chat natural tanpa singkatan gaul Jakarta berlebihan."
+    - "Konsistensi judul episode & pratinjau: Ep 1 'Berbicara dengan Orang Selain Keluarga', Ep 2 'Keluar di Siang Bolong', Ep 3 'Mengendarai Sepeda Listrik', Ep 4 'Membeli Es Krim', Ep 5 (Final) 'Mendapatkan Pekerjaan'."
+    - "Untuk lirik lagu (Song4/Song5), terjemahkan secara puitis-ringan dan jenaka selaras nada lagunya."
+chunking:
+  chunk_size: 0
+  context_lines: 0
+ass_policy:
+  translate_categories:
+    - dialogue
+    - sign
+    - title
+    - lyrics
+  include_lyrics_by_default: true
+  deduplicate_layers: true
+  collapse_karaoke_lyrics: false
+  style_category_overrides:
+    song2: karaoke
+    song3: karaoke
+    song4: lyrics
+    song5: lyrics
+    left credit: sign
+    right credit: sign
+  non_translatable_styles:
+    - song2
+    - song3
+  non_translatable_patterns:
+    - "^(?:SUBTITLES BY|WABI-SABI SUBS|EARTHCOLORS|TRANSLATION / EDITING / TIMING:)$"
+    - "^WABI-SABI SUBS\\s+PRESENTS$"
+    - "^WABI-SABI SUBS\\s+PRESENTS\\s+0\\.5 NO OTOKO\\s+\\(The 0\\.5 Man\\)$"
+    - "^Subtitles by\\s+WABI?-SABI SUBS$"
+    - "^JP-EN Translation / Editing / Timing:\\s+EARTHCOLORS$"
+    - "^A 2023 Production of:\\s+WOWOW\\s+C\\.A\\.L\\.$"
+    - "^(?:Screenplay|Music|Theme Song|Cinematography|Set Design|Lighting|Sound|Editing|VFX Supervisor|Stylist|Producers|Directed by):"
+    - "^'[^']+'\\s+[A-Z]{2,}"
+qa:
+  max_cps: 24.0
+  max_line_chars: 52
+  warn_english_leakage: true
+glossary:
+  terms:
+    "2.5-generation house": "rumah 2,5 generasi"
+    "2.5-gen house": "rumah 2,5 generasi"
+    "two-and-a-half generation house": "rumah 2,5 generasi"
+    "Insect Squadron": "Pasukan Serangga"
+    "Tower-Man(sion)": "Tower-Mansion"
+    "Development Department B Team": "Tim B Departemen Pengembangan"
+    "Development Department": "Departemen Pengembangan"
+    "Next Episode's Preview": "Cuplikan Episode Berikutnya"
+    "Final Episode's Preview": "Cuplikan Episode Terakhir"
+    "Talking to People Other Than Family": "Berbicara dengan Orang Selain Keluarga"
+    "Going Out in the Middle of the Day": "Keluar di Siang Bolong"
+    "Riding an Electric Bicycle": "Mengendarai Sepeda Listrik"
+    "Buying Ice Cream": "Membeli Es Krim"
+    "Getting a Job": "Mendapatkan Pekerjaan"
+  do_not_translate:
+    - 0.5 no Otoko
+    - Masaharu
+    - Saori
+    - Kenta
+    - Ema
+    - Ren
+    - Osamu
+    - Keiko
+    - Tachibana
+    - Shioya
+    - Kawamura
+    - Hitomi
+    - Kamoshida
+    - Tomoya
+    - Mochimochi
+    - Besan
+    - Tamamushi
+    - Tama-chan
+    - Q-Taro
+    - QTaro
+    - Q-san
+    - Salt
+    - Rochina
+    - Ebio
+    - Tower-Man
+    - Makkuro Kurosuke
+    - Bug Ranger
+    - Identity V
+    - Identity5
+    - Hunter
+    - Gardener
+    - Entomologist
+    - Ripper
+    - Monja NOTO
+    - Teppen Spark
+    - Inspire Victoria

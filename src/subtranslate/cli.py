@@ -349,15 +349,17 @@ def cmd_build(args: argparse.Namespace) -> int:
 
     font_dirs: list[Path] = []
     source_input = Path(manifest.get("source_input", ""))
+    shared_fonts_dir = (
+        (job_dir.parent / "_fonts")
+        if job_dir.parent.name == slugify(profile.name)
+        else (job_dir.parent / slugify(profile.name) / "_fonts")
+    )
     if sub_ext == "ass" and source_input.suffix.lower() == ".mkv" and source_input.is_file():
-        shared_fonts_dir = (
-            (job_dir.parent / "_fonts")
-            if job_dir.parent.name == slugify(profile.name)
-            else (job_dir.parent / slugify(profile.name) / "_fonts")
-        )
         extracted_fonts = extract_font_attachments(source_input, shared_fonts_dir)
         if extracted_fonts is not None:
             font_dirs.append(extracted_fonts)
+    elif sub_ext == "ass" and shared_fonts_dir.is_dir():
+        font_dirs.append(shared_fonts_dir)
 
     ass_layout = None
     applied_font_aliases: list[dict[str, str]] = []
@@ -561,14 +563,14 @@ def cmd_status(args: argparse.Namespace) -> int:
     return 0
 
 
-def _events_from_target(target: Path, include_lyrics: bool) -> list:
+def _events_from_target(target: Path, include_lyrics: bool, ass_policy: dict | None = None) -> list:
     """Extract subtitle events from a work job dir, MKV, ASS, or SRT file."""
     if target.is_dir() and (target / "manifest.json").is_file():
         manifest = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
         src_sub = Path(manifest["source_subtitle"])
         sub_ext = manifest["subtitle_format"]
         if sub_ext == "ass":
-            doc = load_ass_file(src_sub, include_lyrics=include_lyrics)
+            doc = load_ass_file(src_sub, include_lyrics=include_lyrics, ass_policy=ass_policy)
             return [ev for _, ev in doc.event_lines if ev is not None]
         return load_srt_file(src_sub).events
 
@@ -579,11 +581,11 @@ def _events_from_target(target: Path, include_lyrics: bool) -> list:
         with tempfile.TemporaryDirectory() as td:
             src_sub, _ = extract_subtitle(target, Path(td))
             if src_sub.suffix == ".ass":
-                doc = load_ass_file(src_sub, include_lyrics=include_lyrics)
+                doc = load_ass_file(src_sub, include_lyrics=include_lyrics, ass_policy=ass_policy)
                 return [ev for _, ev in doc.event_lines if ev is not None]
             return load_srt_file(src_sub).events
     if ext in (".ass", ".ssa"):
-        doc = load_ass_file(target, include_lyrics=include_lyrics)
+        doc = load_ass_file(target, include_lyrics=include_lyrics, ass_policy=ass_policy)
         return [ev for _, ev in doc.event_lines if ev is not None]
     if ext == ".srt":
         return load_srt_file(target).events
@@ -622,9 +624,9 @@ def cmd_glossary(args: argparse.Namespace) -> int:
                 if not files:
                     files = sorted(list(t.rglob("*.ass")) + list(t.rglob("*.srt")))
                 for f in files:
-                    all_events.extend(_events_from_target(f, use_lyrics))
+                    all_events.extend(_events_from_target(f, use_lyrics, ass_policy=prof.ass_policy))
             elif t.exists():
-                all_events.extend(_events_from_target(t, use_lyrics))
+                all_events.extend(_events_from_target(t, use_lyrics, ass_policy=prof.ass_policy))
             else:
                 print(f"Target not found: {t}", file=sys.stderr)
                 return 1

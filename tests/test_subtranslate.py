@@ -993,6 +993,29 @@ class TestCliEndToEnd(unittest.TestCase):
         )
         self.assertFalse(skip_doc.event_lines[0][1].translatable)
 
+        override_doc = parse_ass(
+            "[Script Info]\nPlayResX: 640\nPlayResY: 480\n\n[V4+ Styles]\n"
+            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+            "Style: Left Credit,Tahoma,20,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,1,0,7,10,10,10,1\n"
+            "Style: Song3,Arial,24,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,1,0,2,10,10,10,1\n"
+            "Style: Song4,Arial,24,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,1,0,2,10,10,10,1\n\n"
+            "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+            "Dialogue: 0,0:00:01.00,0:00:02.00,Left Credit,,0,0,0,,SUBTITLES BY\n"
+            "Dialogue: 0,0:00:02.00,0:00:04.00,Left Credit,,0,0,0,,Viewers' Comments:\n"
+            "Dialogue: 0,0:00:04.00,0:00:06.00,Song3,,0,0,0,,Hitori de taberu okashi\n"
+            "Dialogue: 0,0:00:06.00,0:00:08.00,Song4,,0,0,0,,Pick snacks to eat alone\n",
+            include_lyrics=True,
+            ass_policy={
+                "style_category_overrides": {"left credit": "sign", "song3": "karaoke", "song4": "lyrics"},
+                "non_translatable_patterns": ["^SUBTITLES BY$"],
+            },
+        )
+        evs = [ev for _, ev in override_doc.event_lines if ev is not None]
+        self.assertFalse(evs[0].translatable)
+        self.assertEqual((evs[1].category, evs[1].translatable), ("sign", True))
+        self.assertEqual((evs[2].category, evs[2].translatable), ("karaoke", False))
+        self.assertEqual((evs[3].category, evs[3].translatable), ("lyrics", True))
+
     def test_tracked_sign_deduplication_preserves_per_frame_tags(self) -> None:
         from subtranslate.ass_parser import load_ass_file, render_ass
 

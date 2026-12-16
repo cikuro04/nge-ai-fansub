@@ -805,6 +805,17 @@ def parse_ass(
         for s in ((ass_policy or {}).get("non_translatable_styles") or [])
         if str(s).strip()
     ]
+    raw_style_overrides = (ass_policy or {}).get("style_category_overrides") or {}
+    style_overrides = {
+        str(k).strip().lower(): str(v).strip().lower()
+        for k, v in raw_style_overrides.items()
+        if str(k).strip() and str(v).strip()
+    }
+    non_tr_patterns = [
+        re.compile(str(pat))
+        for pat in ((ass_policy or {}).get("non_translatable_patterns") or [])
+        if str(pat).strip()
+    ]
     line_ending = "\r\n" if "\r\n" in text else "\n"
     raw_lines = text.splitlines()
 
@@ -874,7 +885,18 @@ def parse_ass(
             plain_text=plain,
             include_lyrics=include_lyrics,
         )
+        ov_cat = style_overrides.get(style.strip().lower())
+        if ov_cat and category not in ("drawing", "empty"):
+            category = ov_cat
+            if ov_cat == "lyrics":
+                translatable = include_lyrics
+            elif ov_cat in ("dialogue", "sign", "title"):
+                translatable = True
+            else:
+                translatable = False
         if translatable and non_tr_styles and any(tok in style.lower() for tok in non_tr_styles):
+            translatable = False
+        if translatable and non_tr_patterns and any(rx.search(plain) for rx in non_tr_patterns):
             translatable = False
 
         duplicate_of: int | None = None
