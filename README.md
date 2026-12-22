@@ -12,6 +12,9 @@ Sistem penerjemahan subtitle anime **English → Indonesia** (`.mkv`, `.ass`, `.
 
 ## Struktur Folder
 
+- `AGENTS.md` / `CONTEXT.md`: Router agent dan peta pipeline 1 layar (tahap, input, output, *check*)
+- `_shared/`: Referensi operasional (`workflow.md`, `ass-notes.md`)
+- `_templates/`: Template siap salin (`profile.yaml`, `report.md`)
 - `profiles/`: Profil terjemahan (`default.yaml`, `<seri>.yaml`, `<seri>-lyrics.yaml`)
 - `work/<profil>/<episode>/`: Job kerja (`manifest.json`, `fonts_used.json`, `glossary_candidates.json`, `chunks/`, `translated/`, `qa_report.json`)
 - `work/<profil>/_fonts/`: Cache font attachment MKV per profil (tidak duplikat per episode)

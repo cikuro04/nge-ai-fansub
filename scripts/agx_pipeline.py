@@ -443,7 +443,7 @@ def process_job(
 def main() -> None:
     ap = argparse.ArgumentParser(description="Sequential per-episode agx translation, QA repair, build, and sidecar deploy.")
     ap.add_argument("--profile", default="default", help="Profile name (loads profiles/<profile>-lyrics.yaml if present).")
-    ap.add_argument("--glob", default=None, help="Glob pattern for work jobs (default: work/<profile>--*).")
+    ap.add_argument("--glob", default=None, help="Glob pattern for work jobs (default: work/<profile>/*).")
     ap.add_argument("--limit", type=int, default=0, help="Optional max number of jobs to process.")
     ap.add_argument("--batch-size", type=int, default=420, help="Max items per agx request (default: 420).")
     ap.add_argument("--sleep", type=int, default=15, help="Delay in seconds between agx calls (default: 15).")
