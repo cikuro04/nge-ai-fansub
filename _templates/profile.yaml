@@ -1,0 +1,41 @@
+name: <profil>
+extends: default
+description: Profil penerjemahan subtitle <Nama Seri> (English -> Indonesia)
+
+style_guide:
+  tone: fansub_natural
+  summary: >
+    <Ringkasan nada bicara & gaya karakter utama>
+  pronouns:
+    casual: "aku / kau (atau nama) untuk teman sebaya"
+    formal: "saya / Anda untuk situasi resmi"
+    respectful: "Pak / Bu / Kak / Tuan sesuai konteks"
+  rules:
+    - "Pertahankan semua placeholder [[T0]], [[C0]], [[N]] persis seperti aslinya."
+    - "Jaga tiap baris ringkas (maksimal 52 karakter, idealnya <= 46 karakter per baris, maksimal 2 baris visual)."
+    - "Utamakan bahasa Indonesia lisan yang wajar; hindari bahasa gaul Jakarta (nggak, gak, gimana, bikin, udah, aja, gue, lo, yg)."
+
+chunking:
+  chunk_size: 0
+  context_lines: 0
+
+ass_policy:
+  translate_categories:
+    - dialogue
+    - sign
+    - title
+  include_lyrics_by_default: false
+  deduplicate_layers: true
+  # collapse_karaoke_lyrics: false
+  # style_category_overrides: {}
+  # non_translatable_styles: []
+
+qa:
+  max_cps: 24.0
+  max_line_chars: 52
+  warn_english_leakage: true
+
+# glossary.terms hanya untuk istilah tetap; kata umum berbasis konteks atur lewat style_guide.rules.
+glossary:
+  terms: {}
+  do_not_translate: []
