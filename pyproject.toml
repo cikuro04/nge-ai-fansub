@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "subtranslate"
 version = "0.1.0"
-description = "Agent-agnostic anime subtitle translation pipeline (English to Indonesian)"
+description = "Agent-agnostic subtitle translation pipeline (English to Indonesian)"
 requires-python = ">=3.11"
 dependencies = [
   "PyYAML>=6.0",
