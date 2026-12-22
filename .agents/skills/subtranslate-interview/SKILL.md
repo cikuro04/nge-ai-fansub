@@ -15,7 +15,7 @@ Gunakan skill ini saat memulai chat baru di repo `subtranslate` agar semua keput
 ### Putaran 1: Sumber Media, Profil, & Metode Eksekusi
 Sebelum bertanya, cek cepat daftar profil yang tersedia di `profiles/*.yaml` dan status `work/`. Lalu tanyakan hal yang belum disebutkan user:
 1. **Sumber media:** path file/folder `.mkv`, `.ass`, atau `.srt` yang akan diterjemahkan.
-2. **Profil glossary:** pakai profil yang ada (`one-pace`, `jojo-s1`..`jojo-s4`, `default`) atau buat profil baru (`extends: default`).
+2. **Profil glossary:** pakai profil yang ada di `profiles/` atau buat profil baru dengan menyalin `_templates/profile.yaml` (`extends: default`).
 3. **Metode terjemahan:**
    - **MCP `agx`** (`model: "hydrogen"`, `effort: "medium"`, hemat kuota host) — cek dulu `agx_auth_status(verify=true)`
    - **Agent aktif langsung** (dikerjakan bertahap per batch)
@@ -42,4 +42,4 @@ Mengikuti aturan keras di `AGENTS.md`, **JANGAN menerjemahkan chunk dulu** sebel
 Setelah user mengonfirmasi hasil interview:
 1. Simpan istilah yang disetujui ke `profiles/<profil>.yaml` (`glossary add`) dan `profiles/<profil>-lyrics.yaml` (`lyrics add`).
 2. Jalankan `prepare` ulang agar setiap `chunk_NNN.json` memuat `glossary_matches` dan `lyric_matches` terbaru.
-3. Eksekusi **berurutan tuntas per episode/file** sesuai metode pilihan di Putaran 1: **`terjemah → QA/repair (`qa_report.json`) → `build --strict` (`errors=0, warnings=0`) → opsional `qa-review` → `deploy` sidecar** sebelum lanjut ke episode berikutnya; setelah semua selesai, jalankan opsional `rename` ke format Jellyfin (pakai `TMDB_API_KEY` di `.env`) → buat/perbarui laporan tabel di `reports/<nama>.md`.
+3. Eksekusi **berurutan tuntas per episode/file** sesuai metode pilihan di Putaran 1 (detail di `_shared/workflow.md`): **`terjemah → QA/repair (`qa_report.json`) → `build --strict` (`errors=0, warnings=0`) → opsional `qa-review` → `deploy` sidecar** sebelum lanjut ke episode berikutnya; setelah semua selesai, jalankan opsional `rename` ke format Jellyfin (pakai `TMDB_API_KEY` di `.env`) → buat/perbarui laporan di `reports/<nama>.md` dari `_templates/report.md`.

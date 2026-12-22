@@ -20,7 +20,7 @@ Gunakan skill ini di akhir sesi kerja (atau saat user menanyakan apa saja dari s
    - **Skrip reusable** di scratch → generalisasikan ke `scripts/` (tambahkan argumen CLI seperti `--profile`, `--glob`, `--help`, hindari path/nama seri yang di-hardcode).
    - **Aturan terjemahan/QA umum** dari koreksi user → masukkan ke `profiles/default.yaml` (atau `profiles/<profil>.yaml` bila khusus seri tertentu).
    - **Perbaikan bug/optimasi pipeline** → pastikan sudah ada di `src/subtranslate/` disertai unit test di `tests/`.
-   - **Pelajaran praktis & alur kerja** (typesetting ASS, quirk parser, urutan eksekusi) → ringkas ke `AGENTS.md` atau perbarui skill terkait di `.agents/skills/`.
+   - **Pelajaran praktis & alur kerja** (typesetting ASS, OP/ED, SFX, font) → ringkas ke `_shared/ass-notes.md`; perubahan alur/perintah pipeline → `_shared/workflow.md` (dan `CONTEXT.md` jika mengubah tahap/gerbang *check*); `AGENTS.md` tetap sebagai router tipis.
    - **Profil, lirik, & laporan** → pastikan `profiles/<profil>*.yaml` dan `reports/<nama>.md` sudah berada di repo.
 
 3. **Tawarkan ke User Sebelum Memasang**
