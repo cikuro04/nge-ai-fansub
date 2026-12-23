@@ -61,7 +61,26 @@ def try_auto_lyric(item: dict, lyric_matches: dict, lyrics_map: dict[str, str]) 
     m = PREFIX_TAGS_RE.match(txt)
     if m and not TAG_RE.search(m.group(2)):
         return f"{m.group(1)}{dst}"
-    return f"{''.join(tags)}{dst}"
+    if "[[N]]" in txt and "[[N]]" in dst:
+        src_parts = txt.split("[[N]]")
+        dst_parts = dst.split("[[N]]")
+        if len(src_parts) == len(dst_parts):
+            rebuilt = []
+            for sp, dp in zip(src_parts, dst_parts):
+                lead = re.match(r"^((?:\[\[(?:T|C)\d+\]\])*)", sp).group(1)
+                trail = re.search(r"((?:\[\[(?:T|C)\d+\]\])*)$", sp).group(1)
+                core_src = sp[len(lead):len(sp) - len(trail) if trail else len(sp)]
+                if not TAG_RE.search(core_src):
+                    rebuilt.append(f"{lead}{dp}{trail}")
+                else:
+                    return None
+            return "[[N]]".join(rebuilt)
+    lead = re.match(r"^((?:\[\[(?:T|C)\d+\]\])*)", txt).group(1)
+    trail = re.search(r"((?:\[\[(?:T|C)\d+\]\])*)$", txt).group(1)
+    core_src = txt[len(lead):len(txt) - len(trail) if trail else len(txt)]
+    if not TAG_RE.search(core_src):
+        return f"{lead}{dst}{trail}"
+    return None
 
 
 def extract_json_array(raw_text: str) -> list:
@@ -290,6 +309,120 @@ def run_build_strict(job_dir: str) -> tuple[bool, str]:
     return res.returncode == 0, res.stdout + "\n" + res.stderr
 
 
+def _ass_ts_to_cs(ts: str) -> int:
+    h, m, s = ts.split(":")
+    sec, cs = s.split(".")
+    return (int(h) * 3600 + int(m) * 60 + int(sec)) * 100 + int(cs)
+
+
+def _cs_to_ass_ts(cs: int) -> str:
+    h, rem = divmod(cs, 360000)
+    m, rem = divmod(rem, 6000)
+    sec, cent = divmod(rem, 100)
+    return f"{h}:{m:02d}:{sec:02d}.{cent:02d}"
+
+
+def patch_believe_op_fx(ass_path: str, lyrics_map: dict[str, str]) -> int:
+    """Replace One Pace OP2 'Believe' Translation(fx) syllable FX with clean Indonesian lines."""
+    path = Path(ass_path)
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    norm_lyrics = {
+        re.sub(r"[^a-z0-9]", "", k.replace("[[N]]", "").lower()): v.replace("[[N]]", r"\N")
+        for k, v in lyrics_map.items()
+    }
+    fx_indices: set[int] = set()
+    fadein: list[tuple[int, float, str]] = []
+    fadeout: list[tuple[int, float, str]] = []
+    for idx, ln in enumerate(lines):
+        if not ln.startswith("Dialogue:"):
+            continue
+        parts = ln.split(",", 9)
+        if len(parts) < 10 or parts[3] != "Translation" or parts[8] != "fx":
+            continue
+        fx_indices.add(idx)
+        m = re.search(r"\\move\(([^,]+),", parts[9])
+        x = float(m.group(1)) if m else 0.0
+        txt = re.sub(r"\{[^}]*\}", "", parts[9])
+        if r"\fad(" in parts[9]:
+            fadein.append((_ass_ts_to_cs(parts[1]), x, txt))
+        elif r"\alpha&HFF&" in parts[9]:
+            fadeout.append((_ass_ts_to_cs(parts[2]), x, txt))
+    if not fx_indices:
+        return 0
+
+    def _group(ev_list: list[tuple[int, float, str]]) -> list[list[tuple[int, float, str]]]:
+        groups: list[list[tuple[int, float, str]]] = []
+        cur: list[tuple[int, float, str]] = []
+        prev_x = -1.0
+        for ev in ev_list:
+            if cur and ev[1] < prev_x - 20:
+                groups.append(cur)
+                cur = []
+            cur.append(ev)
+            prev_x = ev[1]
+        if cur:
+            groups.append(cur)
+        return groups
+
+    in_groups = _group(fadein)
+    out_groups = _group(fadeout)
+    raw_events: list[tuple[int, int, str]] = []
+    for g_in, g_out in zip(in_groups, out_groups):
+        raw_key = "".join(t for _, _, t in g_in)
+        norm_key = re.sub(r"[^a-z0-9]", "", raw_key.lower())
+        dst = norm_lyrics.get(norm_key)
+        if not dst:
+            continue
+        raw_events.append((g_in[0][0], g_out[-1][0], dst))
+
+    # Also pull the 3 English-only lines ("I'm really really stuck on you", 2x "Believe in Wonderland!") from Karaoke(fx)
+    k_in: list[tuple[int, float, str]] = []
+    k_out: list[tuple[int, float, str]] = []
+    for ln in lines:
+        if not ln.startswith("Dialogue:"):
+            continue
+        parts = ln.split(",", 9)
+        if len(parts) < 10 or parts[3] != "Karaoke" or parts[8] != "fx":
+            continue
+        m = re.search(r"\\move\(([^,]+),", parts[9])
+        x = float(m.group(1)) if m else 0.0
+        txt = re.sub(r"\{[^}]*\}", "", parts[9])
+        if r"\fad(" in parts[9]:
+            k_in.append((_ass_ts_to_cs(parts[1]), x, txt))
+        elif r"\alpha&HFF&" in parts[9]:
+            k_out.append((_ass_ts_to_cs(parts[2]), x, txt))
+    for g_in, g_out in zip(_group(k_in), _group(k_out)):
+        raw_key = "".join(t for _, _, t in g_in)
+        norm_key = re.sub(r"[^a-z0-9]", "", raw_key.lower())
+        if norm_key in ("imreallyreallystuckonyou", "believeinwonderland"):
+            dst = norm_lyrics.get(norm_key)
+            if dst:
+                raw_events.append((g_in[0][0], g_out[-1][0], dst))
+
+    if not raw_events:
+        return 0
+    raw_events.sort(key=lambda e: e[0])
+    # Prevent overlap at identical \pos(720,1046) during OP crossfades
+    new_lines: list[str] = []
+    for i, (st, en, dst) in enumerate(raw_events):
+        if i + 1 < len(raw_events) and en > raw_events[i + 1][0]:
+            en = raw_events[i + 1][0]
+        new_lines.append(
+            f"Dialogue: 2,{_cs_to_ass_ts(st)},{_cs_to_ass_ts(en)},Translation,,0,0,0,,{{\\an2\\pos(720,1046)\\fad(300,200)}}{dst}"
+        )
+
+    first_idx = min(fx_indices)
+    rebuilt: list[str] = []
+    for idx, ln in enumerate(lines):
+        if idx == first_idx:
+            rebuilt.extend(new_lines)
+        if idx not in fx_indices:
+            rebuilt.append(ln)
+    path.write_text("\n".join(rebuilt) + "\n", encoding="utf-8")
+    print(f"  [OP2 PATCH] {path.name}: replaced {len(fx_indices)} fx events -> {len(new_lines)} ID lines", flush=True)
+    return len(new_lines)
+
+
 def deploy_sidecar(job_dir: str) -> None:
     manifest = json.loads(Path(job_dir, "manifest.json").read_text(encoding="utf-8"))
     src_path = manifest["source_input"]
@@ -372,7 +505,14 @@ def process_job(
             batch_ids = [it["id"] for it in batch]
             for pair in call_agx(build_prompt(chunk, batch), model=model, effort=effort):
                 if isinstance(pair, list) and len(pair) >= 2:
-                    translations[int(pair[0])] = sanitize_agx_text(str(pair[1]))
+                    pid = int(pair[0])
+                    if len(pair) >= 4 and str(pair[1]).strip() == by_id.get(pid, {}).get("style", ""):
+                        val = str(pair[3])
+                    else:
+                        val = str(pair[1])
+                    if val.strip() and val.strip() == by_id.get(pid, {}).get("style", ""):
+                        continue
+                    translations[pid] = sanitize_agx_text(val)
 
             missing = [it for it in batch if it["id"] not in translations]
             if missing:
@@ -380,7 +520,14 @@ def process_job(
                 time.sleep(sleep_sec)
                 for pair in call_agx(build_prompt(chunk, missing), model=model, effort=effort):
                     if isinstance(pair, list) and len(pair) >= 2:
-                        translations[int(pair[0])] = sanitize_agx_text(str(pair[1]))
+                        pid = int(pair[0])
+                        if len(pair) >= 4 and str(pair[1]).strip() == by_id.get(pid, {}).get("style", ""):
+                            val = str(pair[3])
+                        else:
+                            val = str(pair[1])
+                        if val.strip() and val.strip() == by_id.get(pid, {}).get("style", ""):
+                            continue
+                        translations[pid] = sanitize_agx_text(val)
 
             still_missing = [i for i in batch_ids if i not in translations]
             if still_missing:
@@ -435,6 +582,11 @@ def process_job(
             if not ok:
                 warn_lines = [ln.strip() for ln in build_out.splitlines() if "[WARNING]" in ln or "[ERROR]" in ln]
                 raise RuntimeError(f"QA failed after qa-review for {name}:\n" + "\n".join(warn_lines[:15]))
+
+    manifest = json.loads(Path(job_dir, "manifest.json").read_text(encoding="utf-8"))
+    ass_out = os.path.join("output", manifest["output_rel_path"])
+    if os.path.isfile(ass_out):
+        patch_believe_op_fx(ass_out, lyrics_map)
 
     if deploy:
         deploy_sidecar(job_dir)

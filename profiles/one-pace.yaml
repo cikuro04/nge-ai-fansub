@@ -33,6 +33,7 @@ style_guide:
   - Untuk Angkatan Laut/militer, terjemahkan "Yes, sir!" / "No, sir!" / "..., sir"
     menjadi "Siap, Pak!" / "Tidak, Pak!" / "..., Pak!" (atau "..., Kapten!"). JANGAN
     gunakan "Tuan" untuk Angkatan Laut ("Tuan" hanya untuk bangsawan/sipil/pelayan).
+  - Kata "Belly" / "belly" sebagai mata uang (biasanya setelah angka atau konteks harga/buruan) tetap "Belly", sedangkan "belly" sebagai bagian tubuh berarti "perut" (bukan "Belly").
   - Terjemahkan makna idiomatik secara lisan dan alami, bukan kata-per-kata struktur
     Inggris (mis. "old man" kepada pria tua = "pak tua"/"kakek", bukan "orang tua";
     "of all people" = "sampai kau pun"/"masa kau sendiri", bukan "di antara semua
@@ -100,7 +101,6 @@ glossary:
     Cipher Pol: Cipher Pol
     bounty: nilai buruan
     Bounty: Nilai Buruan
-    Belly: Belly
     Berries: Belly
     Devil Fruit: Buah Iblis
     Devil Fruits: Buah Iblis
@@ -192,7 +192,7 @@ glossary:
     Tempest Kick: Rankyaku
     Finger Pistol: Shigan
     Chief: Bos
-    Red-Haired: Si Rambut Merah
+    Red-Haired: Akagami
     Lord of the Coast: Penguasa Pesisir
     Wealth, fame, power: Kekayaan, ketenaran, kekuasaan
     Inherited will: Tekad yang diwariskan
@@ -417,6 +417,45 @@ glossary:
     Two-Pistol Pete: Pete Dua Pistol
     Police-Killer Riley Brothers: Riley Bersaudara Pembunuh Polisi
     Long Nose: Hidung Panjang
+    Vice Admiral Garp: Wakil Laksamana Garp
+    Garp the Fist: Garp si Tinju
+    Navy Branch 153: Cabang ke-153 Angkatan Laut
+    Cape Promise: Tanjung Janji
+    Princess Vivi: Putri Vivi
+    Alabasta: Arabasta
+    Alabasta Kingdom: Kerajaan Arabasta
+    Kingdom of Arabasta: Kerajaan Arabasta
+    Breeze Breath Bomb: Bom Embusan Angin
+    Cactus Rocks: Batu Kaktus
+    Officer Agent: Agen Utama
+    Frontier Agent: Agen Perbatasan
+    Dorry the Blue Ogre: Dorry si Raksasa Biru
+    Brogy the Red Ogre: Brogy si Raksasa Merah
+    Giant Warrior Pirates: Bajak Laut Prajurit Raksasa
+    Island Gorger: Pemakan Pulau
+    Black Wiretapper Snail: Den Den Mushi Penyadap Hitam
+    Colors Trap: Perangkap Warna
+    Laughter Yellow: Kuning Tawa
+    Candle Lock: Kunci Lilin
+    Candle Wall: Dinding Lilin
+    Drum Island: Pulau Drum
+    Kingdom of Drum: Kerajaan Drum
+    The Kingdom of Drum: Kerajaan Drum
+    Former Kingdom of Drum: Bekas Kerajaan Drum
+    Drum Castle: Kastil Drum
+    Quack Doctor: Dokter Gadungan
+    King Wapol: Raja Wapol
+    '"Tin Plate" Wapol': Wapol "Pelat Timah"
+    Bliking Pirates: Bajak Laut Bliking
+    Human-Human Fruit: Buah Hito Hito
+    Munch-Munch Fruit: Buah Baku Baku
+    Munch-Munch Factory: 'Baku Baku: Pabrik'
+    Munch-Munch Shock: 'Baku Baku: Kejut'
+    The Holy Land, Mary Geoise: Tanah Suci Mary Geoise
+    Holy Land, Mary Geoise: Tanah Suci Mary Geoise
+    Whisky Peak: Whiskey Peak
+    Blackbeard: Kurohige
+    Whitebeard: Shirohige
   do_not_translate:
   - One Piece
   - One Pace
@@ -538,3 +577,53 @@ glossary:
   - Eric Down
   - Silver Silver
   - Poinderine
+  - Garp
+  - Shells Town
+  - Laboon
+  - Crocus
+  - Miss Wednesday
+  - Mr. 9
+  - Mr. 13
+  - Miss Friday
+  - Whiskey Peak
+  - Baroque Works
+  - Vivi
+  - Nefertari Vivi
+  - Nefertari Cobra
+  - Karoo
+  - Igaram
+  - Igarappoi
+  - Crocodile
+  - Mr. 8
+  - Miss Monday
+  - Mr. 5
+  - Miss Valentine
+  - Miss All Sunday
+  - Arabasta
+  - Little Garden
+  - Elbaph
+  - Dorry
+  - Brogy
+  - Laugh Tale
+  - Mr. 3
+  - Miss Golden Week
+  - Mr. 11
+  - Bighorn
+  - Cocoa Weed
+  - Gyasta
+  - Tony Tony Chopper
+  - Chopper
+  - Dr. Kureha
+  - Doctorine
+  - Hiriluk
+  - Dr. Hiriluk
+  - Dalton
+  - Wapol
+  - Chess
+  - Kuromarimo
+  - Robson
+  - Bon Kurei
+  - Mr. 2 Bon Kurei
+  - Reverie
+  - Issie 20
+  - White Walky

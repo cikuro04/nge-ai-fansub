@@ -1045,6 +1045,9 @@ def count_wrapped_visual_lines(
     font_index: dict[str, Path] | None = None,
 ) -> int:
     """Count visual rendered lines assuming ASS WrapStyle=0 word wrapping against max_width."""
+    m_fs = re.search(r"\\fs(\d+(?:\.\d+)?)", raw_or_plain_text)
+    if m_fs:
+        font_size = float(m_fs.group(1))
     cleaned = BRACE_BLOCK_RE.sub("", raw_or_plain_text)
     cleaned = cleaned.replace("[[N]]", "\\N").replace("\\n", "\\N")
     cleaned = re.sub(r"\[\[(?:[TCH]\d+)\]\]", "", cleaned)
